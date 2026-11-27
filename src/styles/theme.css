@@ -8,7 +8,7 @@
   --font-sans: "Segoe UI", system-ui, ui-sans-serif, sans-serif;
   --font-minecraft: "Minecraft", monospace;
   --font-minecraft-ten: "MinecraftTen", monospace;
-  --font-daydream: "PC Senior", monospace;
+  --font-pc-senior: "PC Senior", monospace;
 
   --spacing-section: 7rem;
   --radius-card: 0.25rem;
@@ -26,7 +26,6 @@
   --xp-title-text: #49404f;
   --xp-title-bg: #eeebf1;
   --xp-line: rgb(118 104 135 / 22%);
-  --xp-taskbar-height: 2.5rem;
 
   --retro-radius: 1.15rem;
   --retro-shadow:

@@ -1,5 +1,6 @@
 .page-shell {
   position: relative;
+  z-index: 1;
   min-height: 100svh;
   isolation: isolate;
 }
@@ -33,12 +34,6 @@
   top: 43%;
   left: max(0.25rem, calc(50% - 38rem));
   transform: rotate(10deg);
-}
-
-.decoration-four {
-  top: 61%;
-  right: max(0.25rem, calc(50% - 39rem));
-  transform: rotate(-14deg);
 }
 
 .decoration-five {
@@ -108,7 +103,6 @@
   }
 
   .decoration-two,
-  .decoration-four,
   .decoration-six {
     right: -1.75rem;
   }
@@ -126,7 +120,6 @@
   }
 
   .decoration-two,
-  .decoration-four,
   .decoration-six {
     right: -1.5rem;
   }

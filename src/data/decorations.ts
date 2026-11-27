@@ -7,7 +7,7 @@ export interface DecorationConfig {
 }
 
 export const heroPin: DecorationConfig = {
-  src: "/assets/icons/icon1.png",
+  src: "/assets/icons/icon1.webp",
   width: "clamp(3rem, 5vw, 4.5rem)",
   corner: "top-right",
   offsetX: "-0.75rem",
@@ -15,7 +15,7 @@ export const heroPin: DecorationConfig = {
 };
 
 export const leftDecoration = {
-  src: "/assets/icons/icon3.png",
+  src: "/assets/icons/icon3.webp",
   width: "clamp(12rem, 18vw, 20rem)",
   top: "0",
   offset: "0.75rem",

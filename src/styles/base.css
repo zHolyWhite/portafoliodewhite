@@ -8,7 +8,6 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  padding-bottom: calc(var(--xp-taskbar-height) + 0.75rem);
 }
 
 ::selection {

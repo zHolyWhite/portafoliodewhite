@@ -23,7 +23,7 @@
 }
 
 :root {
-  --font-display: var(--font-daydream);
+  --font-display: var(--font-pc-senior);
   --font-pixel: var(--font-minecraft);
   --font-body: var(--font-sans);
   --ui-mono: Consolas, "Courier New", monospace;
@@ -76,8 +76,7 @@ body {
 
 .xp-title,
 .xp-tab,
-.contents-list a,
-.start-menu {
+.contents-list a {
   font-family: var(--font-pixel);
   font-size: 1.125rem;
   font-weight: 400;
@@ -97,8 +96,7 @@ body {
   font-family: var(--font-body);
 }
 
-.widget-stats dd,
-.tray-clock {
+.widget-stats dd {
   font-family: var(--ui-mono);
   font-variant-numeric: tabular-nums;
 }

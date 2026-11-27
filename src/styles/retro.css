@@ -5,7 +5,6 @@ html {
 
 body {
   isolation: isolate;
-  padding-bottom: 0;
   border: 0;
   outline: 0;
 }
@@ -31,6 +30,8 @@ body {
 }
 
 .desktop {
+  position: relative;
+  z-index: 1;
   box-sizing: border-box;
   width: 100%;
   max-width: 76rem;
@@ -44,6 +45,7 @@ body {
   background: transparent;
   border: 0;
   border-radius: 0;
+  outline: 0;
   box-shadow: none;
 }
 
@@ -311,7 +313,7 @@ body {
 .widget-label {
   margin: -1rem -1rem 1rem;
   padding: 0.75rem 1rem;
-  font-family: var(--font-daydream);
+  font-family: var(--font-pc-senior);
   font-size: 1.2rem;
   line-height: 1.4;
 }

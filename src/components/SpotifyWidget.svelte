@@ -1,18 +1,16 @@
 <script>
   import { onMount } from "svelte";
+  import { lanyard, useLanyard } from "../lib/lanyard.js";
 
-  const discordUserId = import.meta.env.PUBLIC_DISCORD_USER_ID?.trim();
-  const websocketUrl = "wss://api.lanyard.rest/socket";
-
-  let spotify = null;
-  let loading = true;
-  let error = "";
   let now = Date.now();
 
+  $: spotify = $lanyard.data?.listening_to_spotify ? $lanyard.data.spotify : null;
+  $: loading = $lanyard.loading;
+  $: error = $lanyard.data ? "" : $lanyard.error;
+
   $: isPlaying = Boolean(
-    spotify &&
-      spotify.timestamps?.start &&
-      spotify.timestamps?.end &&
+    spotify?.timestamps?.start &&
+      spotify?.timestamps?.end &&
       now >= spotify.timestamps.start &&
       now <= spotify.timestamps.end,
   );
@@ -27,12 +25,9 @@
   }
 
   function getProgress(track, currentTime) {
-    const duration = getDuration(track);
-    if (!duration) return 0;
-    return Math.min(
-      Math.max((currentTime - track.timestamps.start) / duration, 0),
-      1,
-    );
+    const total = getDuration(track);
+    if (!total) return 0;
+    return Math.min(Math.max((currentTime - track.timestamps.start) / total, 0), 1);
   }
 
   function formatTime(milliseconds) {
@@ -43,111 +38,14 @@
   }
 
   onMount(() => {
-    let socket;
-    let heartbeatInterval;
-    let clockInterval;
-    let disposed = false;
-    let reconnectTimer;
-
-    function clearReconnect() {
-      if (reconnectTimer) {
-        window.clearTimeout(reconnectTimer);
-        reconnectTimer = undefined;
-      }
-    }
-
-    function connect() {
-      clearReconnect();
-      socket = new WebSocket(websocketUrl);
-
-      socket.onopen = () => {
-        if (!disposed) {
-          error = "";
-        }
-      };
-
-      socket.onmessage = (event) => {
-        const message = JSON.parse(event.data);
-
-        if (message.op === 1) {
-          socket.send(
-            JSON.stringify({
-              op: 2,
-              d: {
-                subscribe_to_id: discordUserId,
-              },
-            }),
-          );
-
-          if (message.d.heartbeat_interval) {
-            window.clearInterval(heartbeatInterval);
-            heartbeatInterval = window.setInterval(() => {
-              if (socket.readyState === WebSocket.OPEN) {
-                socket.send(JSON.stringify({ op: 3 }));
-              }
-            }, message.d.heartbeat_interval);
-          }
-        }
-
-        if (message.op === 0 && message.t === "INIT_STATE") {
-          const data = message.d[discordUserId];
-          applyPresence(data);
-        }
-
-        if (message.op === 0 && message.t === "PRESENCE_UPDATE") {
-          applyPresence(message.d);
-        }
-      };
-
-      socket.onclose = () => {
-        if (disposed) return;
-
-        window.clearInterval(heartbeatInterval);
-        reconnectTimer = window.setTimeout(connect, 3000);
-      };
-
-      socket.onerror = () => {
-        if (!disposed) {
-          error = "Spotify presence is temporarily unavailable.";
-        }
-      };
-    }
-
-    function applyPresence(data) {
-      if (!data) {
-        error = "Spotify presence is unavailable. Join the Lanyard server.";
-        loading = false;
-        return;
-      }
-
-      spotify = data.listening_to_spotify ? data.spotify : null;
-      error = "";
-      loading = false;
-    }
-
-    if (!discordUserId || !/^\d+$/.test(discordUserId)) {
-      error = "A valid Discord user ID is required.";
-      loading = false;
-      return;
-    }
-
-    connect();
-
-    clockInterval = window.setInterval(() => {
+    const stopLanyard = useLanyard();
+    const clock = window.setInterval(() => {
       now = Date.now();
     }, 1000);
 
     return () => {
-      disposed = true;
-      clearReconnect();
-      window.clearInterval(heartbeatInterval);
-      window.clearInterval(clockInterval);
-
-      if (socket) {
-        socket.onclose = null;
-        socket.onerror = null;
-        socket.close();
-      }
+      window.clearInterval(clock);
+      stopLanyard();
     };
   });
 </script>
