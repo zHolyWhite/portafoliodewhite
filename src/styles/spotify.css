@@ -1,0 +1,44 @@
+.spotify-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--xp-text);
+  text-decoration: none;
+}
+
+.spotify-cover {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--xp-panel-border);
+  border-radius: 0.65rem;
+}
+
+.spotify-progress {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--xp-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.spotify-progress-track {
+  height: 0.35rem;
+  overflow: hidden;
+  background: var(--xp-panel-soft);
+  border: 1px solid var(--xp-panel-border);
+  border-radius: 999px;
+}
+
+.spotify-progress-bar {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 999px;
+  transition: width 1s linear;
+}

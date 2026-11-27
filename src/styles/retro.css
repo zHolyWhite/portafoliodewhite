@@ -1,28 +1,3 @@
-:root {
-  --color-bg: #e7e5e9;
-  --color-fg: #36313c;
-  --color-accent: #70647e;
-  --color-muted: #625c69;
-  --color-surface: #fbfafc;
-
-  --xp-frame: transparent;
-  --xp-border: #d1ccd7;
-  --xp-panel: #fbfafc;
-  --xp-panel-soft: #eeebf1;
-  --xp-panel-border: rgb(118 104 135 / 25%);
-  --xp-text: #36313c;
-  --xp-muted: #625c69;
-  --xp-link: #70647e;
-  --xp-title-text: #49404f;
-  --xp-title-bg: #eeebf1;
-  --xp-line: rgb(118 104 135 / 22%);
-
-  --retro-radius: 1.15rem;
-  --retro-shadow:
-    0 8px 24px rgb(51 42 63 / 8%),
-    inset 0 1px 0 rgb(255 255 255 / 95%);
-}
-
 html {
   background: var(--color-bg);
   color: var(--xp-text);
@@ -336,7 +311,7 @@ body {
 .widget-label {
   margin: -1rem -1rem 1rem;
   padding: 0.75rem 1rem;
-  font-family: var(--font-pixel);
+  font-family: var(--font-daydream);
   font-size: 1.2rem;
   line-height: 1.4;
 }

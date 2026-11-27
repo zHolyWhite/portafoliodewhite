@@ -10,6 +10,7 @@ import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
 import { heroPin } from "../data/decorations";
 import { stack } from "../data/stack";
+import SpotifyWidget from "../components/SpotifyWidget.svelte";
 
 const title = "Que onda, soy zHolyWhite";
 let letterIndex = 0;
@@ -141,6 +142,7 @@ const iconColor = (color: string) =>
     <div class="forum-side forum-right">
       <ProfileWidgets client:visible />
       <GuestbookWidget client:visible />
+      <SpotifyWidget client:visible />
     </div>
   </div>
 </Layout>

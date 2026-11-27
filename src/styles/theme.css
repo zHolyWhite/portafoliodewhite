@@ -1,30 +1,35 @@
 @theme {
-  --color-bg: #050505;
-  --color-fg: #f2f2f0;
-  --color-accent: #ffffff;
-  --color-muted: #4a4a48;
-  --color-surface: #f4f4f1;
+  --color-bg: #e7e5e9;
+  --color-fg: #36313c;
+  --color-accent: #70647e;
+  --color-muted: #625c69;
+  --color-surface: #fbfafc;
 
   --font-sans: "Segoe UI", system-ui, ui-sans-serif, sans-serif;
   --font-minecraft: "Minecraft", monospace;
   --font-minecraft-ten: "MinecraftTen", monospace;
-  --font-daydream: "Daydream", monospace;
+  --font-daydream: "PC Senior", monospace;
 
   --spacing-section: 7rem;
   --radius-card: 0.25rem;
 }
 
 :root {
-  --xp-frame: #0a0a0a;
-  --xp-border: #f2f2f0;
-  --xp-panel: #f4f4f1;
-  --xp-panel-soft: #e6e6e2;
-  --xp-panel-border: #111111;
-  --xp-text: #111111;
-  --xp-muted: #4a4a48;
-  --xp-link: #111111;
-  --xp-title-text: #ffffff;
-  --xp-title-bg: #111111;
-  --xp-line: rgb(255 255 255 / 25%);
+  --xp-frame: transparent;
+  --xp-border: #d1ccd7;
+  --xp-panel: #fbfafc;
+  --xp-panel-soft: #eeebf1;
+  --xp-panel-border: rgb(118 104 135 / 25%);
+  --xp-text: #36313c;
+  --xp-muted: #625c69;
+  --xp-link: #70647e;
+  --xp-title-text: #49404f;
+  --xp-title-bg: #eeebf1;
+  --xp-line: rgb(118 104 135 / 22%);
   --xp-taskbar-height: 2.5rem;
+
+  --retro-radius: 1.15rem;
+  --retro-shadow:
+    0 8px 24px rgb(51 42 63 / 8%),
+    inset 0 1px 0 rgb(255 255 255 / 95%);
 }
