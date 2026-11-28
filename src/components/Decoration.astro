@@ -11,7 +11,8 @@ const variables = [
   `--decoration-width: ${config.width}`,
   `--decoration-x: ${config.offsetX}`,
   `--decoration-y: ${config.offsetY}`,
-].join("; ");
+  config.rotate && `--decoration-rotate: ${config.rotate}`,
+].filter(Boolean).join("; ");
 ---
 
 <img

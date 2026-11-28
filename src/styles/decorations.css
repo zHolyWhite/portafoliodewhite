@@ -52,6 +52,7 @@
   padding: 0;
   pointer-events: none;
   user-select: none;
+  rotate: var(--decoration-rotate, 0deg);
 }
 
 .anchored-decoration[data-corner="top-right"] {
@@ -129,13 +130,16 @@
 
 .box-anchor > .anchored-decoration {
   z-index: 6;
-  rotate: 14deg;
   filter: drop-shadow(0 4px 5px rgb(17 31 45 / 22%));
 }
 
-.box-anchor:has(> [data-window="closed"]) > .anchored-decoration,
-.box-anchor:has(> [data-window="closed"]) > .music-vinyl {
+.box-anchor:has([data-window="closed"]) > .anchored-decoration,
+.box-anchor:has([data-window="closed"]) > .music-vinyl {
   display: none;
+}
+
+.box-anchor--shelf {
+  margin-top: 2.4rem;
 }
 
 .music-dock {
@@ -181,9 +185,7 @@
     display: none;
   }
 
-  .box-anchor > .anchored-decoration {
-    width: 3.5rem;
-    right: -0.6rem;
-    bottom: -1rem;
+  .anchored-decoration {
+    scale: 0.75;
   }
 }

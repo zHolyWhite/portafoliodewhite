@@ -10,7 +10,13 @@ import VisitsWidget from "../components/VisitsWidget.svelte";
 import GuestbookWidget from "../components/GuestbookWidget.svelte";
 import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
-import { heroPin, workStar } from "../data/decorations";
+import {
+  heroPin,
+  heroPsp,
+  projectsConsole,
+  spotifyDisc,
+  workStar,
+} from "../data/decorations";
 import { work } from "../data/stack";
 import { skills, skillsQuote } from "../data/skills";
 import SpotifyWidget from "../components/SpotifyWidget.svelte";
@@ -45,6 +51,7 @@ const iconColor = (color: string) =>
     <div class="forum-main">
       <section class="hero-box" aria-labelledby="hero-title">
         <Decoration config={heroPin} />
+        <Decoration config={heroPsp} />
 
         <figure class="polaroid">
           <ProfileAvatar client:load />
@@ -119,7 +126,10 @@ const iconColor = (color: string) =>
         </div>
       </section>
 
-      <Projects />
+      <div class="box-anchor box-anchor--shelf">
+        <Projects />
+        <Decoration config={projectsConsole} />
+      </div>
 
       <div class="box-anchor">
       <section
@@ -196,7 +206,10 @@ const iconColor = (color: string) =>
     <div class="forum-side forum-right">
       <ProfileWidgets client:visible />
       <GuestbookWidget client:visible />
-      <SpotifyWidget client:visible />
+      <div class="box-anchor">
+        <SpotifyWidget client:visible />
+        <Decoration config={spotifyDisc} />
+      </div>
     </div>
   </div>
 </Layout>
