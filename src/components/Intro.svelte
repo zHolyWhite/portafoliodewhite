@@ -4,7 +4,7 @@
   import { playMusic } from "../lib/music.js";
 
   const NAME = "zHolyWhite";
-  const LOADING_MS = 1000;
+  const LOADING_MS = 3500;
   const LETTER_DELAY_MS = 90;
   const LETTER_ANIMATION_MS = 500;
   const NAME_HOLD_MS = 1000;
