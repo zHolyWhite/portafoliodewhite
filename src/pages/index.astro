@@ -11,6 +11,12 @@ import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
 import { heroPin } from "../data/decorations";
 import { stack } from "../data/stack";
+import {
+  BAR_MAX_VISIBLE,
+  BAR_SLOTS,
+  skills,
+  skillsQuote,
+} from "../data/skills";
 import SpotifyWidget from "../components/SpotifyWidget.svelte";
 
 const title = "Que onda, soy zHolyWhite";
@@ -28,6 +34,19 @@ const about = [
   "I enjoy learning new things. I have knowledge of graphic design, 3D modeling, pixel art, Blender, DevOps, reverse engineering, rendering, robotics, computer optimization, and Linux distributions.",
 ];
 
+const skillBars = skills.map((skill) => {
+  const filled = Math.round((skill.percent / 100) * BAR_SLOTS);
+  const overflow = filled > BAR_SLOTS;
+
+  return {
+    ...skill,
+    overflow,
+    filled: "|".repeat(Math.min(filled, BAR_SLOTS)),
+    extra: overflow ? "|".repeat(Math.min(filled, BAR_MAX_VISIBLE) - BAR_SLOTS) : "",
+    empty: "|".repeat(Math.max(BAR_SLOTS - filled, 0)),
+  };
+});
+
 const iconColor = (color: string) =>
   color.toUpperCase() === "#FFFFFF" ? "#24292F" : color;
 ---
@@ -41,12 +60,13 @@ const iconColor = (color: string) =>
     </div>
 
     <div class="forum-main">
-      <section id="about" class="hero-box" aria-labelledby="hero-title">
+      <section class="hero-box" aria-labelledby="hero-title">
         <Decoration config={heroPin} />
 
-        <div class="hero-avatar">
+        <figure class="polaroid">
           <ProfileAvatar client:load />
-        </div>
+          <figcaption class="polaroid-caption">zHolyWhite</figcaption>
+        </figure>
 
         <div class="hero-copy">
           <h1 id="hero-title" class="hero-title" aria-label={title}>
@@ -66,9 +86,55 @@ const iconColor = (color: string) =>
             }
           </h1>
 
-          <div class="about-copy">
-            {about.map((paragraph) => <p>{paragraph}</p>)}
+          <div class="skills-card">
+            <h2 class="skills-title">Habilidades</h2>
+
+            <ul class="skills-list">
+              {
+                skillBars.map((skill) => (
+                  <li
+                    class="skill-row"
+                    data-overflow={skill.overflow || undefined}
+                  >
+                    <span class="skill-name">{skill.name}:</span>
+                    <span
+                      class="skill-bar"
+                      role="meter"
+                      aria-label={skill.name}
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow={Math.min(skill.percent, 100)}
+                      aria-valuetext={`${skill.percent}%`}
+                    >
+                      <span class="skill-filled" aria-hidden="true">{skill.filled}</span>
+                      {skill.extra && (
+                        <span class="skill-extra" aria-hidden="true">{skill.extra}...</span>
+                      )}
+                      {skill.empty && (
+                        <span class="skill-empty" aria-hidden="true">{skill.empty}</span>
+                      )}
+                    </span>
+                    <span class="skill-percent">{skill.percent}%</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <p class="skills-quote"><em>{skillsQuote}</em></p>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="about"
+        class="xp-box"
+        aria-labelledby="about-title"
+        data-build
+      >
+        <h2 id="about-title" class="xp-box-title">About Me</h2>
+
+        <div class="xp-box-body about-copy">
+          {about.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </section>
 

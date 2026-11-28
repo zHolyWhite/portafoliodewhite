@@ -154,9 +154,9 @@ body {
 
 .hero-box {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 11rem minmax(0, 1fr);
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
   min-height: 8rem;
   padding: 1.25rem;
   background:
@@ -185,14 +185,115 @@ body {
   text-shadow: 0 2px 0 #ffffff;
 }
 
-.hero-avatar {
+.hero-copy {
+  display: grid;
+  gap: 1rem;
   min-width: 0;
 }
 
-.hero-copy {
+.polaroid {
+  margin: 0.5rem 0 0.5rem 0.5rem;
+  padding: 0.6rem 0.6rem 0;
+  background: #fdfcf8;
+  border: 1px solid rgb(0 0 0 / 8%);
+  box-shadow:
+    0 10px 18px rgb(51 42 63 / 18%),
+    0 2px 4px rgb(51 42 63 / 12%);
+  transform: rotate(-7deg);
+  transition: transform 250ms ease;
+}
+
+.polaroid:hover {
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.polaroid .profile-avatar {
+  border: 0;
+  border-radius: 0;
+}
+
+.polaroid-caption {
+  padding: 0.55rem 0 0.7rem;
+  color: #5b4c66;
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.skills-card {
+  padding: 0.9rem 1rem;
+  background: rgb(255 255 255 / 60%);
+  border: 1px solid var(--xp-panel-border);
+  border-radius: 0.85rem;
+}
+
+.skills-title {
+  margin: 0 0 0.6rem;
+  color: #786a83;
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.skills-list {
   display: grid;
-  gap: 0.9rem;
-  min-width: 0;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 6.5rem max-content max-content;
+  align-items: center;
+  justify-content: start;
+  gap: 0.75rem;
+}
+
+.skill-name {
+  color: #49404f;
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+}
+
+.skill-bar {
+  overflow: visible;
+  font-family: var(--ui-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.skill-filled {
+  color: #70647e;
+}
+
+.skill-empty {
+  color: rgb(112 100 126 / 22%);
+}
+
+.skill-extra {
+  color: #c0566e;
+}
+
+.skill-percent {
+  color: #786a83;
+  font-family: var(--ui-mono);
+  font-size: 0.85rem;
+}
+
+.skill-row[data-overflow] .skill-percent {
+  color: #c0566e;
+  font-weight: 700;
+}
+
+.skills-quote {
+  margin: 0.75rem 0 0;
+  color: #625c69;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 .hero-title::after {
@@ -449,8 +550,22 @@ body {
     justify-items: center;
   }
 
-  .hero-avatar {
-    width: min(100%, 8rem);
+  .polaroid {
+    width: min(100%, 10rem);
+    margin: 0.5rem auto;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .skill-row {
+    grid-template-columns: 5.25rem minmax(0, 1fr) max-content;
+  }
+
+  .skill-bar {
+    overflow: hidden;
+    text-overflow: clip;
   }
 
   .hero-title {
