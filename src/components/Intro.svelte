@@ -11,6 +11,7 @@
 
   const LOADING_GIF = "/assets/gifs/loadingif.gif";
   const LOADING_TEXT = "El portafolio esta cargando!";
+  const ENTRY_TEXT = "Haz click aqui para entrar al portafolio c:";
 
   const letters = Array.from(NAME);
 
@@ -96,32 +97,16 @@
         <p class="loader-title">{LOADING_TEXT}</p>
       </div>
     {:else if phase === "prompt"}
-      <div class="entry">
-        <button
-          bind:this={button}
-          class="entry-button"
-          type="button"
-          on:click={start}
-        >
-          <span class="entry-symbol" aria-hidden="true">›</span>
-          <span>Rápido presiona aquí!</span>
-        </button>
-
-        <svg
-          class="entry-cursor"
-          viewBox="0 0 24 32"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M3 2V25L9 19L14 30L19 28L14 17H23L3 2Z"
-            fill="#ffffff"
-            stroke="#000000"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </div>
+      <button
+        bind:this={button}
+        class="entry-button"
+        type="button"
+        on:click={start}
+      >
+        <span class="entry-symbol" aria-hidden="true">&gt;</span>
+        <span>{ENTRY_TEXT}</span>
+        <span class="entry-caret" aria-hidden="true">_</span>
+      </button>
     {:else}
       <h1 class="intro-name" aria-label={NAME}>
         {#each letters as letter, index}
@@ -191,71 +176,42 @@
     text-align: center;
   }
 
-  .entry {
-    position: relative;
-    max-width: 100%;
-  }
-
   .entry-button {
-    position: relative;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    box-sizing: border-box;
+    align-items: baseline;
+    gap: 0.6rem;
     max-width: 100%;
-    min-height: 3.5rem;
-    padding: 0.75rem 1.5rem;
-    color: #050505;
+    padding: 0.5rem 0.25rem;
+    color: rgb(255 255 255 / 80%);
     font-family: var(--font-pixel, "Minecraft", monospace);
-    font-size: clamp(1.125rem, 4.5vw, 1.4rem);
+    font-size: clamp(1rem, 4vw, 1.3rem);
     font-weight: 400;
-    line-height: 1.3;
-    text-align: center;
+    line-height: 1.4;
+    text-align: left;
     cursor: pointer;
-    background: #f4f4f1;
-    border: 1px solid #f4f4f1;
+    background: none;
+    border: 0;
     border-radius: 0;
-    box-shadow: 5px 5px 0 rgb(255 255 255 / 20%);
-    transition:
-      background-color 180ms ease,
-      box-shadow 180ms ease,
-      transform 180ms ease;
+    transition: color 150ms ease;
   }
 
   .entry-button:hover {
-    background: #ffffff;
-    box-shadow: 7px 7px 0 rgb(255 255 255 / 25%);
-    transform: translate(-2px, -2px);
-  }
-
-  .entry-button:active {
-    box-shadow: 1px 1px 0 rgb(255 255 255 / 20%);
-    transform: translate(2px, 2px);
+    color: #ffffff;
   }
 
   .entry-button:focus-visible {
-    outline: 1px dashed #ffffff;
-    outline-offset: 7px;
+    color: #ffffff;
+    outline: 1px dashed rgb(255 255 255 / 60%);
+    outline-offset: 6px;
   }
 
   .entry-symbol {
     flex-shrink: 0;
-    font-family: monospace;
-    font-size: 1.5rem;
-    line-height: 1;
-    animation: arrow-nudge 1200ms ease-in-out infinite;
   }
 
-  .entry-cursor {
-    position: absolute;
-    right: -0.5rem;
-    bottom: -1.5rem;
-    width: 1.5rem;
-    height: 2rem;
-    pointer-events: none;
-    filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 50%));
-    animation: cursor-tap 1800ms ease-in-out infinite;
+  .entry-caret {
+    flex-shrink: 0;
+    animation: caret-blink 1s steps(1) infinite;
   }
 
   .intro-name {
@@ -276,30 +232,9 @@
     animation-delay: var(--letter-delay);
   }
 
-  @keyframes arrow-nudge {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-
+  @keyframes caret-blink {
     50% {
-      transform: translateX(4px);
-    }
-  }
-
-  @keyframes cursor-tap {
-    0%,
-    100% {
-      transform: translate(12px, 12px);
-    }
-
-    45%,
-    65% {
-      transform: translate(0, 0);
-    }
-
-    55% {
-      transform: translate(-2px, -2px) scale(0.9);
+      opacity: 0;
     }
   }
 
@@ -316,19 +251,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .entry-symbol,
-    .entry-cursor,
+    .entry-caret,
     .intro-letter {
       animation: none;
     }
 
     .entry-button {
       transition: none;
-    }
-
-    .entry-button:hover,
-    .entry-button:active {
-      transform: none;
     }
   }
 </style>
