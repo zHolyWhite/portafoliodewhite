@@ -847,3 +847,48 @@ html[data-intro] .skill-spill {
   border-color: #5f97d3;
   background: linear-gradient(180deg, #ffffff 0%, #dff0ff 45%, #b9dafb 55%, #d6ebff 100%);
 }
+
+.shelf-body {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+.shelf-spot {
+  position: relative;
+  overflow: hidden;
+  height: 6rem;
+  background:
+    radial-gradient(ellipse 70% 18% at 50% 84%, rgb(29 52 76 / 22%), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #eef6fe 62%, #cfe3f8 63%, #e4f0fc 100%);
+  border: 1px solid rgb(81 133 188 / 25%);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.shelf-gif {
+  position: absolute;
+  left: 50%;
+  display: block;
+  translate: -50% 0;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.shelf-ps {
+  top: 0;
+  width: 15rem;
+}
+
+.shelf-psp {
+  top: -0.55rem;
+  width: 6.5rem;
+}
+
+@media (max-width: 700px) {
+  .shelf-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

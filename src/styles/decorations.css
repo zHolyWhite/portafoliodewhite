@@ -138,10 +138,6 @@
   display: none;
 }
 
-.box-anchor--shelf {
-  margin-top: 2.4rem;
-}
-
 .music-dock {
   isolation: isolate;
 }

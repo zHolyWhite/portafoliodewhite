@@ -1,0 +1,32 @@
+---
+import BoxControls from "./BoxControls.svelte";
+
+const consoles = [
+  { src: "/assets/gifs/ps1.gif", width: 500, height: 240, className: "shelf-ps" },
+  { src: "/assets/gifs/psp.gif", width: 250, height: 250, className: "shelf-psp" },
+];
+---
+
+<section class="xp-box console-shelf" aria-labelledby="shelf-title" data-build>
+  <h2 id="shelf-title" class="xp-box-title">Consolas</h2>
+  <BoxControls />
+
+  <div class="xp-box-body shelf-body">
+    {
+      consoles.map((item) => (
+        <div class="shelf-spot">
+          <img
+            class={`shelf-gif ${item.className}`}
+            src={item.src}
+            width={item.width}
+            height={item.height}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
 import BoxControls from "../components/BoxControls.svelte";
 import ContentsNav from "../components/ContentsNav.astro";
+import ConsoleShelf from "../components/ConsoleShelf.astro";
 import ProfileAvatar from "../components/ProfileAvatar.svelte";
 import ProfileWidgets from "../components/ProfileWidgets.svelte";
 import MusicWidget from "../components/MusicWidget.svelte";
@@ -12,8 +13,6 @@ import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
 import {
   heroPin,
-  heroPsp,
-  projectsConsole,
   spotifyDisc,
   workStar,
 } from "../data/decorations";
@@ -46,12 +45,12 @@ const iconColor = (color: string) =>
       <ContentsNav />
       <VisitsWidget client:load />
       <MusicWidget client:load />
+      <ConsoleShelf />
     </div>
 
     <div class="forum-main">
       <section class="hero-box" aria-labelledby="hero-title">
         <Decoration config={heroPin} />
-        <Decoration config={heroPsp} />
 
         <figure class="polaroid">
           <ProfileAvatar client:load />
@@ -126,10 +125,7 @@ const iconColor = (color: string) =>
         </div>
       </section>
 
-      <div class="box-anchor box-anchor--shelf">
-        <Projects />
-        <Decoration config={projectsConsole} />
-      </div>
+      <Projects />
 
       <div class="box-anchor">
       <section

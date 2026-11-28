@@ -24,23 +24,6 @@ export const workStar: DecorationConfig = {
   rotate: "14deg",
 };
 
-export const heroPsp: DecorationConfig = {
-  src: "/assets/gifs/psp.gif",
-  width: "clamp(6rem, 9vw, 8rem)",
-  corner: "bottom-left",
-  offsetX: "1.5rem",
-  offsetY: "-1.6rem",
-  rotate: "-8deg",
-};
-
-export const projectsConsole: DecorationConfig = {
-  src: "/assets/gifs/ps1.gif",
-  width: "clamp(10rem, 15vw, 13rem)",
-  corner: "top-right",
-  offsetX: "4.5rem",
-  offsetY: "-4.35rem",
-};
-
 export const spotifyDisc: DecorationConfig = {
   src: "/assets/gifs/disco.gif",
   width: "clamp(5.5rem, 8vw, 7.5rem)",
