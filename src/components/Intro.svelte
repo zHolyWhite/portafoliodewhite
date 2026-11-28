@@ -9,7 +9,7 @@
   const LETTER_DELAY_MS = 90;
   const LETTER_ANIMATION_MS = 500;
   const NAME_HOLD_MS = 1000;
-  const BOOT_LINE_MS = 45;
+  const BOOT_LINE_MS = 70;
 
   const LOADING_GIF = "/assets/gifs/loadingif.gif";
   const LOADING_TEXT = "El portafolio esta cargando!";
@@ -37,7 +37,7 @@
 
   function lineDelay(line) {
     if (line.delay) return line.delay;
-    if (Math.random() < 0.3) return 8;
+    if (Math.random() < 0.2) return 20;
     return Math.round(BOOT_LINE_MS * (0.4 + Math.random() * 1.4));
   }
 
@@ -64,13 +64,6 @@
 
   function boot() {
     phase = "boot";
-
-    if (reducedMotion) {
-      shownLines = bootLog.length;
-      phase = "prompt";
-      void followTerminal();
-      return;
-    }
 
     let elapsed = 0;
 
