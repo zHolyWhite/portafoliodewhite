@@ -31,6 +31,16 @@ const words = title.split(" ").map((word) =>
   })),
 );
 
+const roles = [
+  { name: "Software Dev", hue: 210 },
+  { name: "MC Modder", hue: 130 },
+  { name: "Project Manager", hue: 40 },
+  { name: "DevOps", hue: 190 },
+  { name: "Cybersec", hue: 350 },
+  { name: "Reverse Eng", hue: 270 },
+  { name: "DA", hue: 165 },
+];
+
 const about = [
   "I'm zHolyWhite, and my real name is Khaled. I've been practicing programming for four years. Recently, I've been learning offensive cybersecurity and game development with Unity.",
   "I enjoy learning new things. I have knowledge of graphic design, 3D modeling, pixel art, Blender, DevOps, reverse engineering, rendering, robotics, computer optimization, and Linux distributions.",
@@ -74,6 +84,29 @@ const iconColor = (color: string) =>
               ))
             }
           </h1>
+
+          <details class="roles-note">
+            <summary class="roles-tab">
+              <span class="roles-tab-label">Mis roles</span>
+              <span class="roles-chevron" aria-hidden="true">▾</span>
+            </summary>
+
+            <div class="roles-paper">
+              <span class="roles-paper-head" aria-hidden="true">// roles.txt</span>
+              <ul class="roles-list">
+                {
+                  roles.map((role, i) => (
+                    <li
+                      class="role-sticker"
+                      style={`--i: ${i}; --hue: ${role.hue}; --tilt: ${i % 2 ? 1.5 : -1.5}deg`}
+                    >
+                      {role.name}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </details>
 
           <div class="skills-card">
             <h2 class="skills-title">Habilidades</h2>
