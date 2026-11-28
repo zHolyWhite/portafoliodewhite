@@ -1,0 +1,14 @@
+src/pages/admin.astro
+src/components/AdminPanel.svelte
+src/lib/supabaseAdmin.js
+src/styles/admin.css
+src/data/listenAlong.ts
+src/lib/listenAlong.ts
+supabase
+.mcp.json
+.claude
+skills-lock.json
+*.md
+.env
+.env.*
+!.env.example
