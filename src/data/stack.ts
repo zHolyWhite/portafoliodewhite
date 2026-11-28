@@ -1,13 +1,22 @@
 export interface StackGroup {
-  title: string;
+  title?: string;
   items: StackItem[];
 }
 
 export interface StackItem {
   name: string;
-  icon: string;
-  color: string;
+  icon?: string;
+  image?: string;
+  color?: string;
 }
+
+export interface WorkArea {
+  id: string;
+  title: string;
+  groups: StackGroup[];
+}
+
+const logo = (file: string) => `/assets/logos/${file}`;
 
 export const stack: StackGroup[] = [
   {
@@ -94,6 +103,57 @@ export const stack: StackGroup[] = [
       { name: "Cloudflare", icon: "simple-icons:cloudflare", color: "#F38020" },
       { name: "Debian", icon: "simple-icons:debian", color: "#A81D33" },
       { name: ".NET", icon: "simple-icons:dotnet", color: "#512BD4" },
+    ],
+  },
+];
+
+export const work: WorkArea[] = [
+  { id: "dev", title: "Software Development", groups: stack },
+  {
+    id: "cybersec",
+    title: "CyberSec",
+    groups: [
+      {
+        items: [
+          { name: "Linux", icon: "simple-icons:linux", color: "#24292F" },
+          { name: "OSINT Tools", image: logo("osint.svg") },
+          { name: "Wireshark", icon: "simple-icons:wireshark", color: "#1679A7" },
+          { name: "Burp Suite (Community)", icon: "simple-icons:burpsuite", color: "#FF6633" },
+          { name: "Nmap", image: logo("nmap.svg") },
+          { name: "OWASP ZAP", image: logo("zap.png") },
+        ],
+      },
+    ],
+  },
+  {
+    id: "reveng",
+    title: "Rev Eng",
+    groups: [
+      {
+        items: [
+          { name: "Ghidra", image: logo("ghidra.svg") },
+          { name: "IDA", image: logo("ida.png") },
+          { name: "x64dbg", image: logo("x64dbg.png") },
+          { name: "radare2", image: logo("radare2.png") },
+          { name: "HxD", image: logo("hxd.ico") },
+          { name: "Frida", image: logo("frida.png") },
+        ],
+      },
+    ],
+  },
+  {
+    id: "arts",
+    title: "Arts & Design",
+    groups: [
+      {
+        items: [
+          { name: "Krita", icon: "simple-icons:krita", color: "#3BABFF" },
+          { name: "Blender", icon: "simple-icons:blender", color: "#E87D0D" },
+          { name: "Blockbench", icon: "simple-icons:blockbench", color: "#1E93D9" },
+          { name: "Canva", icon: "simple-icons:canva", color: "#00C4CC" },
+          { name: "Free Web Pages", image: logo("web.svg") },
+        ],
+      },
     ],
   },
 ];

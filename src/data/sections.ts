@@ -6,6 +6,6 @@ export interface Section {
 export const sections: Section[] = [
   { href: "#about", label: "About Me" },
   { href: "#projects", label: "Projects" },
-  { href: "#stack", label: "Stack" },
+  { href: "#work", label: "Work" },
   { href: "#extra", label: "Extra" },
 ];

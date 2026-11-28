@@ -10,7 +10,7 @@ import GuestbookWidget from "../components/GuestbookWidget.svelte";
 import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
 import { heroPin } from "../data/decorations";
-import { stack } from "../data/stack";
+import { work } from "../data/stack";
 import { skills, skillsQuote } from "../data/skills";
 import SpotifyWidget from "../components/SpotifyWidget.svelte";
 
@@ -120,37 +120,62 @@ const iconColor = (color: string) =>
       <Projects />
 
       <section
-        id="stack"
+        id="work"
         class="xp-box"
-        aria-labelledby="stack-title"
+        aria-labelledby="work-title"
         data-build
       >
-        <h2 id="stack-title" class="xp-box-title">Stack</h2>
+        <h2 id="work-title" class="xp-box-title">Work</h2>
 
-        <div class="xp-box-body stack-groups">
+        <div class="xp-box-body work-areas">
           {
-            stack.map((group) => (
-              <article class="stack-group">
-                <h3 class="stack-heading">{group.title}</h3>
+            work.map((area) => (
+              <details class="work-area" id={`work-${area.id}`} open>
+                <summary class="work-summary">
+                  <span class="work-name">{area.title}</span>
+                  <span class="work-toggle" aria-hidden="true" />
+                </summary>
 
-                <ul class="stack-list">
-                  {group.items.map((item, index) => (
-                    <li
-                      class="stack-item"
-                      data-build
-                      style={`--build-delay: ${index * 45}ms`}
-                    >
-                      <Icon
-                        name={item.icon}
-                        class="stack-icon"
-                        style={`color: ${iconColor(item.color)}`}
-                        aria-hidden="true"
-                      />
-                      <span>{item.name}</span>
-                    </li>
+                <div class="stack-groups">
+                  {area.groups.map((group) => (
+                    <article class="stack-group">
+                      {group.title && (
+                        <h3 class="stack-heading">{group.title}</h3>
+                      )}
+
+                      <ul class="stack-list">
+                        {group.items.map((item, index) => (
+                          <li
+                            class="stack-item"
+                            data-build
+                            style={`--build-delay: ${index * 45}ms`}
+                          >
+                            {item.icon ? (
+                              <Icon
+                                name={item.icon}
+                                class="stack-icon"
+                                style={`color: ${iconColor(item.color ?? "#24292F")}`}
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <img
+                                class="stack-icon stack-logo"
+                                src={item.image}
+                                alt=""
+                                width="16"
+                                height="16"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            )}
+                            <span>{item.name}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
                   ))}
-                </ul>
-              </article>
+                </div>
+              </details>
             ))
           }
         </div>
