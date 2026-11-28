@@ -9,8 +9,10 @@
   const LETTER_ANIMATION_MS = 500;
   const NAME_HOLD_MS = 1000;
 
+  const LOADING_GIF = "/assets/gifs/loadingif.gif";
+  const LOADING_TEXT = "El portafolio esta cargando!";
+
   const letters = Array.from(NAME);
-  const cubes = Array.from({ length: 8 }, (_, index) => index);
 
   let phase = "loading";
   let visible = true;
@@ -82,19 +84,16 @@
     on:outroend={completeIntro}
   >
     {#if phase === "loading"}
-      <div class="loader" role="status" aria-label="Cargando">
-        {#each cubes as cube}
-          <span
-            class="cube-position"
-            style={`--angle: ${cube * 45}deg`}
-            aria-hidden="true"
-          >
-            <span
-              class="cube"
-              style={`--pulse-delay: ${cube * 75}ms`}
-            ></span>
-          </span>
-        {/each}
+      <div class="loader" role="status">
+        <img
+          class="loader-gif"
+          src={LOADING_GIF}
+          alt=""
+          width="540"
+          height="384"
+          decoding="async"
+        />
+        <p class="loader-title">{LOADING_TEXT}</p>
       </div>
     {:else if phase === "prompt"}
       <div class="entry">
@@ -170,32 +169,26 @@
 
   .loader {
     position: relative;
-    width: 4rem;
-    height: 4rem;
-  }
-
-  .cube-position {
-    position: absolute;
-    top: 50%;
-    left: 50%;
     display: grid;
-    place-items: center;
-    width: 0.5rem;
-    height: 0.5rem;
-    transform:
-      translate(-50%, -50%)
-      rotate(var(--angle))
-      translateY(-1.5rem)
-      rotate(calc(-1 * var(--angle)));
+    justify-items: center;
+    gap: 1.25rem;
+    max-width: 100%;
   }
 
-  .cube {
+  .loader-gif {
     display: block;
-    width: 100%;
-    height: 100%;
-    background: #ffffff;
-    animation: cube-pulse 600ms linear infinite;
-    animation-delay: var(--pulse-delay);
+    width: min(20rem, 80vw);
+    height: auto;
+  }
+
+  .loader-title {
+    margin: 0;
+    color: #ffffff;
+    font-family: "MinecraftTen", monospace;
+    font-size: clamp(1.25rem, 5vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
   }
 
   .entry {
@@ -283,17 +276,6 @@
     animation-delay: var(--letter-delay);
   }
 
-  @keyframes cube-pulse {
-    0%,
-    100% {
-      opacity: 0.2;
-    }
-
-    50% {
-      opacity: 1;
-    }
-  }
-
   @keyframes arrow-nudge {
     0%,
     100% {
@@ -334,7 +316,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cube,
     .entry-symbol,
     .entry-cursor,
     .intro-letter {
