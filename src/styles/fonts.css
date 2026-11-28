@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "PC Senior";
-  src: url("/assets/fonts/pc-senior.regular.ttf") format("truetype");
+  font-family: "Audiowide";
+  src: url("/assets/fonts/audiowide.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -23,11 +23,11 @@
 }
 
 :root {
-  --font-display: var(--font-pc-senior);
+  --font-display: var(--font-audiowide);
   --font-pixel: var(--font-minecraft);
   --font-body: var(--font-sans);
   --ui-mono: Consolas, "Courier New", monospace;
-  --font-display-spacing: -0.2em;
+  --font-display-spacing: 0.02em;
 }
 
 html,
@@ -43,15 +43,15 @@ body {
 .xp-box-title {
   padding-block: 0.75rem;
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 1.05rem;
   font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.4;
   letter-spacing: var(--font-display-spacing);
 }
 
 .profile-widget .widget-label {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: var(--font-display-spacing);

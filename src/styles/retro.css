@@ -517,8 +517,8 @@ html[data-intro] .skill-spill {
 .widget-label {
   margin: -1rem -1rem 1rem;
   padding: 0.75rem 1rem;
-  font-family: var(--font-pc-senior);
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   line-height: 1.4;
 }
 
