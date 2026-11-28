@@ -130,7 +130,11 @@ const iconColor = (color: string) =>
         <div class="xp-box-body work-areas">
           {
             work.map((area) => (
-              <details class="work-area" id={`work-${area.id}`} open>
+              <details
+                class="work-area"
+                id={`work-${area.id}`}
+                open={area.id !== "dev"}
+              >
                 <summary class="work-summary">
                   <span class="work-name">{area.title}</span>
                   <span class="work-toggle" aria-hidden="true" />
