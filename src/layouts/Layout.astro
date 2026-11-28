@@ -6,7 +6,6 @@ import Intro from "../components/Intro.svelte";
 import Window from "../components/Window.astro";
 import WindowTray from "../components/WindowTray.astro";
 import TagTape from "../components/TagTape.astro";
-import { sections } from "../data/sections";
 
 interface Props {
   title?: string;
@@ -45,16 +44,6 @@ const {
 
       <div class="desktop">
         <Window title="zHolyWhite - Portfolio">
-          <nav class="xp-tabs" aria-label="Sections">
-            {
-              sections.map((section) => (
-                <a class="xp-tab" href={section.href}>
-                  {section.label}
-                </a>
-              ))
-            }
-          </nav>
-
           <div class="xp-content">
             <slot />
           </div>

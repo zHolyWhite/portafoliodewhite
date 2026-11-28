@@ -69,7 +69,6 @@ body {
 }
 
 .xp-title,
-.xp-tab,
 .contents-list a {
   font-family: var(--font-pixel);
   font-size: 1.125rem;

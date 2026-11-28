@@ -76,38 +76,6 @@
     var(--xp-frame);
 }
 
-.xp-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 1px dashed var(--xp-line);
-}
-
-.xp-tab {
-  padding: 0.35rem 0.85rem;
-  color: #ffffff;
-  font-family: var(--ui-mono);
-  font-size: 0.78rem;
-  text-decoration: none;
-  background: transparent;
-  border: 1px solid var(--xp-line);
-}
-
-.xp-tab::before {
-  content: "> ";
-  opacity: 0.5;
-}
-
-.xp-tab:hover,
-.xp-tab:focus-visible {
-  color: #000000;
-  background: #ffffff;
-  border-color: #ffffff;
-  outline: none;
-}
-
 .xp-content {
   padding: 0;
 }
