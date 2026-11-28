@@ -1,0 +1,15 @@
+---
+import { tags } from "../data/tags";
+
+const loop = [...tags, ...tags];
+---
+
+<div class="tag-tape" role="marquee" aria-label={tags.join(", ")}>
+  <ul class="tag-track" aria-hidden="true">
+    {
+      loop.map((tag) => (
+        <li class="tag-item">{tag}</li>
+      ))
+    }
+  </ul>
+</div>

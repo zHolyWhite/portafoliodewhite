@@ -5,6 +5,7 @@ import Decorations from "../components/Decorations.astro";
 import Intro from "../components/Intro.svelte";
 import Window from "../components/Window.astro";
 import WindowTray from "../components/WindowTray.astro";
+import TagTape from "../components/TagTape.astro";
 import { sections } from "../data/sections";
 
 interface Props {
@@ -40,6 +41,7 @@ const {
 
     <div class="page-shell" id="top">
       <Decorations />
+      <TagTape />
 
       <div class="desktop">
         <Window title="zHolyWhite - Portfolio">

@@ -7,5 +7,5 @@ export const sections: Section[] = [
   { href: "#about", label: "About Me" },
   { href: "#projects", label: "Projects" },
   { href: "#work", label: "Work" },
-  { href: "#consoles", label: "PS Consoles" },
+  { href: "#extra", label: "Extra" },
 ];

@@ -934,3 +934,116 @@ html[data-intro] .skill-spill {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.extra-zone {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2.5rem 0 1rem;
+}
+
+.extra-word {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 2px 0 rgb(42 109 181 / 35%),
+    0 0 18px rgb(42 109 181 / 45%),
+    0 6px 24px rgb(29 52 76 / 25%);
+}
+
+.extra-show {
+  min-width: 7rem;
+  padding: 0.5rem 1.6rem;
+  color: #1f4f82;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf4fe 45%, #cfe3f8 55%, #e6f1fc 100%);
+  border: 1px solid #8fb4dc;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 6px 16px rgb(29 52 76 / 15%);
+  transition: transform 160ms ease;
+}
+
+.extra-show:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #dff0ff 45%, #b9dafb 55%, #d6ebff 100%);
+  border-color: #5f97d3;
+  transform: translateY(-1px);
+}
+
+.extra-show:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.extra-content {
+  display: grid;
+  gap: 1rem;
+  justify-self: stretch;
+  margin-top: 0.5rem;
+  opacity: 0.92;
+}
+
+.extra-content[hidden] {
+  display: none;
+}
+
+.tag-tape {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  padding: 0.45rem 0;
+  background: linear-gradient(180deg, #7fc4ff 0%, #3d8ee0 48%, #2a6db5 52%, #3f8fde 100%);
+  border-bottom: 1px solid rgb(255 255 255 / 55%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 60%),
+    0 4px 14px rgb(29 52 76 / 18%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.tag-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: tape-roll 45s linear infinite;
+}
+
+.tag-tape:hover .tag-track {
+  animation-play-state: paused;
+}
+
+.tag-item {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(16 50 90 / 45%);
+}
+
+.tag-item::after {
+  margin: 0 1.1rem;
+  color: #d6ecff;
+  content: "\2726";
+  font-size: 0.7rem;
+}
+
+@keyframes tape-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+

@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import BoxControls from "../components/BoxControls.svelte";
 import ContentsNav from "../components/ContentsNav.astro";
 import ConsoleShelf from "../components/ConsoleShelf.astro";
+import ExtraZone from "../components/ExtraZone.astro";
 import ProfileAvatar from "../components/ProfileAvatar.svelte";
 import ProfileWidgets from "../components/ProfileWidgets.svelte";
 import MusicWidget from "../components/MusicWidget.svelte";
@@ -142,7 +143,6 @@ const iconColor = (color: string) =>
               <details
                 class="work-area"
                 id={`work-${area.id}`}
-                open={area.id !== "dev"}
               >
                 <summary class="work-summary">
                   <span class="work-name">{area.title}</span>
@@ -197,7 +197,9 @@ const iconColor = (color: string) =>
         <Decoration config={workStar} />
       </div>
 
-      <ConsoleShelf />
+      <ExtraZone>
+        <ConsoleShelf />
+      </ExtraZone>
     </div>
 
     <div class="forum-side forum-right">

@@ -1,0 +1,46 @@
+---
+---
+
+<section id="extra" class="extra-zone" aria-labelledby="extra-title">
+  <h2 id="extra-title" class="extra-word">Extra</h2>
+
+  <button
+    class="extra-show"
+    type="button"
+    aria-expanded="false"
+    aria-controls="extra-content"
+  >
+    Show
+  </button>
+
+  <div id="extra-content" class="extra-content" hidden>
+    <slot />
+  </div>
+</section>
+
+<script>
+  const zone = document.querySelector<HTMLElement>(".extra-zone");
+  const button = zone?.querySelector<HTMLButtonElement>(".extra-show");
+  const content = zone?.querySelector<HTMLElement>(".extra-content");
+
+  function setOpen(open: boolean) {
+    if (!button || !content) return;
+
+    content.hidden = !open;
+    button.textContent = open ? "Hide" : "Show";
+    button.setAttribute("aria-expanded", String(open));
+  }
+
+  button?.addEventListener("click", () => setOpen(Boolean(content?.hidden)));
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+      'a[href^="#"]',
+    );
+    const hash = link?.getAttribute("href");
+    if (!hash || hash === "#" || !content) return;
+
+    const target = document.querySelector(hash);
+    if (target && content.contains(target)) setOpen(true);
+  });
+</script>

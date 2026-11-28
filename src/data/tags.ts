@@ -1,0 +1,17 @@
+export const tags = [
+  "y2k",
+  "retro",
+  "sky",
+  "code",
+  "fullstack",
+  "cybersec",
+  "modding",
+  "rev eng",
+  "pixel art",
+  "linux",
+  "minecraft",
+  "blender",
+  "game dev",
+  "playstation",
+  "frutiger aero",
+];
