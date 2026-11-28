@@ -4,11 +4,8 @@
   import { playMusic } from "../lib/music.js";
   import { bootLog } from "../data/bootLog";
 
-  const NAME = "zHolyWhite";
   const LOADING_MS = 3500;
-  const LETTER_DELAY_MS = 90;
-  const LETTER_ANIMATION_MS = 500;
-  const NAME_HOLD_MS = 1000;
+  const FADE_MS = 700;
   const BOOT_LINE_MS = 70;
 
   const LOADING_GIF = "/assets/gifs/loadingif.gif";
@@ -21,12 +18,9 @@
     fail: "FAILED",
   };
 
-  const letters = Array.from(NAME);
-
   let phase = "loading";
   let visible = true;
   let button;
-  let reducedMotion = false;
   let shownLines = 0;
   let terminal;
 
@@ -49,10 +43,6 @@
 
   function schedule(callback, delay) {
     timers.push(window.setTimeout(callback, delay));
-  }
-
-  function finish() {
-    visible = false;
   }
 
   function completeIntro() {
@@ -85,24 +75,14 @@
     if (phase !== "prompt") return;
 
     void playMusic();
-    phase = "name";
-
-    const nameDuration = reducedMotion
-      ? NAME_HOLD_MS
-      : (letters.length - 1) * LETTER_DELAY_MS +
-        LETTER_ANIMATION_MS +
-        NAME_HOLD_MS;
-
-    schedule(finish, nameDuration);
+    phase = "done";
+    visible = false;
   }
 
   onMount(() => {
     const root = document.documentElement;
 
     previousOverflow = root.style.overflow;
-    reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
 
     root.dataset.intro = "playing";
     root.style.overflow = "hidden";
@@ -121,7 +101,7 @@
 {#if visible}
   <div
     class="intro"
-    out:fade={{ duration: reducedMotion ? 0 : 500 }}
+    out:fade={{ duration: FADE_MS }}
     on:outroend={completeIntro}
   >
     {#if phase === "loading"}
@@ -161,18 +141,6 @@
           </button>
         {/if}
       </div>
-    {:else}
-      <h1 class="intro-name" aria-label={NAME}>
-        {#each letters as letter, index}
-          <span
-            class="intro-letter"
-            style={`--letter-delay: ${index * LETTER_DELAY_MS}ms`}
-            aria-hidden="true"
-          >
-            {letter}
-          </span>
-        {/each}
-      </h1>
     {/if}
   </div>
 {/if}
@@ -302,45 +270,14 @@
     animation: caret-blink 1s steps(1) infinite;
   }
 
-  .intro-name {
-    display: flex;
-    justify-content: center;
-    margin: 0;
-    color: #ffffff;
-    font-family: "MinecraftTen", monospace;
-    font-size: clamp(1.75rem, 8vw, 4.5rem);
-    font-weight: 400;
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-
-  .intro-letter {
-    display: inline-block;
-    animation: letter-place 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--letter-delay);
-  }
-
   @keyframes caret-blink {
     50% {
       opacity: 0;
     }
   }
 
-  @keyframes letter-place {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .entry-caret,
-    .intro-letter {
+    .entry-caret {
       animation: none;
     }
   }
