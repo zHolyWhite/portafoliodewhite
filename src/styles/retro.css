@@ -245,10 +245,10 @@ body {
 
 .skill-row {
   display: grid;
-  grid-template-columns: 6.5rem max-content max-content;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: center;
-  justify-content: start;
   gap: 0.75rem;
+  padding-right: 1.75rem;
 }
 
 .skill-name {
@@ -257,36 +257,55 @@ body {
   font-size: 1.15rem;
 }
 
-.skill-bar {
-  overflow: visible;
-  font-family: var(--ui-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
+.skill-track {
+  position: relative;
+  display: block;
+  height: 0.5rem;
+  background: rgb(112 100 126 / 14%);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgb(51 42 63 / 10%);
 }
 
-.skill-filled {
-  color: #70647e;
+.skill-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  background: linear-gradient(90deg, #b9adc6, #70647e);
+  border-radius: inherit;
+  transform-origin: left center;
+  animation: skill-grow 1100ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
 }
 
-.skill-empty {
-  color: rgb(112 100 126 / 22%);
+.skill-row[data-overflow] .skill-fill {
+  background: linear-gradient(90deg, #b9adc6, #70647e 55%, #c0566e);
 }
 
-.skill-extra {
-  color: #c0566e;
+.skill-spill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - 0.5rem);
+  width: 2.25rem;
+  background: linear-gradient(90deg, #c0566e, rgb(192 86 110 / 0%));
+  border-radius: 0 999px 999px 0;
+  animation: skill-spill 1.6s ease-in-out 1400ms infinite;
 }
 
-.skill-percent {
-  color: #786a83;
-  font-family: var(--ui-mono);
-  font-size: 0.85rem;
+html[data-intro] .skill-fill,
+html[data-intro] .skill-spill {
+  animation-play-state: paused;
 }
 
-.skill-row[data-overflow] .skill-percent {
-  color: #c0566e;
-  font-weight: 700;
+@keyframes skill-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes skill-spill {
+  50% {
+    opacity: 0.45;
+  }
 }
 
 .skills-quote {
@@ -560,12 +579,7 @@ body {
   }
 
   .skill-row {
-    grid-template-columns: 5.25rem minmax(0, 1fr) max-content;
-  }
-
-  .skill-bar {
-    overflow: hidden;
-    text-overflow: clip;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
   }
 
   .hero-title {
@@ -583,5 +597,10 @@ body {
   .xp-tab:hover,
   .stack-item:hover {
     transform: none;
+  }
+
+  .skill-fill,
+  .skill-spill {
+    animation: none;
   }
 }

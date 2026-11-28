@@ -10,6 +10,3 @@ export const skills: Skill[] = [
 ];
 
 export const skillsQuote = "I love learning!!";
-
-export const BAR_SLOTS = 16;
-export const BAR_MAX_VISIBLE = 22;

@@ -11,12 +11,7 @@ import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
 import { heroPin } from "../data/decorations";
 import { stack } from "../data/stack";
-import {
-  BAR_MAX_VISIBLE,
-  BAR_SLOTS,
-  skills,
-  skillsQuote,
-} from "../data/skills";
+import { skills, skillsQuote } from "../data/skills";
 import SpotifyWidget from "../components/SpotifyWidget.svelte";
 
 const title = "Que onda, soy zHolyWhite";
@@ -33,19 +28,6 @@ const about = [
   "I'm zHolyWhite, and my real name is Khaled. I've been practicing programming for four years. Recently, I've been learning offensive cybersecurity and game development with Unity.",
   "I enjoy learning new things. I have knowledge of graphic design, 3D modeling, pixel art, Blender, DevOps, reverse engineering, rendering, robotics, computer optimization, and Linux distributions.",
 ];
-
-const skillBars = skills.map((skill) => {
-  const filled = Math.round((skill.percent / 100) * BAR_SLOTS);
-  const overflow = filled > BAR_SLOTS;
-
-  return {
-    ...skill,
-    overflow,
-    filled: "|".repeat(Math.min(filled, BAR_SLOTS)),
-    extra: overflow ? "|".repeat(Math.min(filled, BAR_MAX_VISIBLE) - BAR_SLOTS) : "",
-    empty: "|".repeat(Math.max(BAR_SLOTS - filled, 0)),
-  };
-});
 
 const iconColor = (color: string) =>
   color.toUpperCase() === "#FFFFFF" ? "#24292F" : color;
@@ -91,14 +73,14 @@ const iconColor = (color: string) =>
 
             <ul class="skills-list">
               {
-                skillBars.map((skill) => (
+                skills.map((skill) => (
                   <li
                     class="skill-row"
-                    data-overflow={skill.overflow || undefined}
+                    data-overflow={skill.percent > 100 || undefined}
                   >
                     <span class="skill-name">{skill.name}:</span>
                     <span
-                      class="skill-bar"
+                      class="skill-track"
                       role="meter"
                       aria-label={skill.name}
                       aria-valuemin="0"
@@ -106,15 +88,12 @@ const iconColor = (color: string) =>
                       aria-valuenow={Math.min(skill.percent, 100)}
                       aria-valuetext={`${skill.percent}%`}
                     >
-                      <span class="skill-filled" aria-hidden="true">{skill.filled}</span>
-                      {skill.extra && (
-                        <span class="skill-extra" aria-hidden="true">{skill.extra}...</span>
-                      )}
-                      {skill.empty && (
-                        <span class="skill-empty" aria-hidden="true">{skill.empty}</span>
-                      )}
+                      <span
+                        class="skill-fill"
+                        style={`--fill: ${Math.min(skill.percent, 100)}%`}
+                      />
+                      {skill.percent > 100 && <span class="skill-spill" />}
                     </span>
-                    <span class="skill-percent">{skill.percent}%</span>
                   </li>
                 ))
               }
