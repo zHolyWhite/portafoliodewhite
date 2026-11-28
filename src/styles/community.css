@@ -5,16 +5,16 @@
 .visits-number {
   margin: 0;
   padding: 0.75rem 0.35rem;
-  color: #6a5778;
+  color: #386697;
   font-family: var(--font-pixel);
   font-size: clamp(1.75rem, 3vw, 2.4rem);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   letter-spacing: 0.08em;
-  background: linear-gradient(145deg, #ffffff, #eee7f4);
+  background: linear-gradient(145deg, #ffffff, #dfedfc);
   border: 1px solid var(--xp-panel-border);
   border-radius: 0.85rem;
-  box-shadow: inset 0 2px 5px rgb(50 35 65 / 5%);
+  box-shadow: inset 0 2px 5px rgb(28 49 72 / 5%);
 }
 
 .visits-caption {
@@ -48,7 +48,7 @@
 }
 
 .guestbook-author {
-  color: #6a5778;
+  color: #386697;
   font-size: 0.8rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -94,7 +94,7 @@
   font-family: var(--font-body);
   font-size: 0.8rem;
   line-height: 1.5;
-  background: linear-gradient(145deg, #ffffff, #f3eef8);
+  background: linear-gradient(145deg, #ffffff, #e9f3fd);
   border: 1px solid var(--xp-panel-border);
   border-radius: 0.75rem;
 }
@@ -106,13 +106,13 @@
 
 .guestbook-field input::placeholder,
 .guestbook-field textarea::placeholder {
-  color: #807487;
+  color: #5a7ca1;
 }
 
 .guestbook-field input:focus-visible,
 .guestbook-field textarea:focus-visible,
 .guestbook-submit:focus-visible {
-  outline: 2px solid #9a83ad;
+  outline: 2px solid #6096d0;
   outline-offset: 2px;
 }
 
@@ -139,17 +139,17 @@
 
 .guestbook-submit {
   padding: 0.4rem 1rem;
-  color: #5e4b6d;
+  color: #2d5a8b;
   font-family: var(--font-pixel);
   font-size: 1rem;
   cursor: pointer;
-  background: linear-gradient(180deg, #ffffff, #e6dced);
-  border: 1px solid #c5b5d1;
+  background: linear-gradient(180deg, #ffffff, #cfe4fa);
+  border: 1px solid #9ec2e8;
   border-radius: 999px;
 }
 
 .guestbook-submit:hover:not(:disabled) {
-  background: #e9dff1;
+  background: #d4e7fc;
 }
 
 .guestbook-submit:disabled {

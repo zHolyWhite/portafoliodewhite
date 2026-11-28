@@ -1,9 +1,9 @@
 @theme {
-  --color-bg: #e7e5e9;
-  --color-fg: #36313c;
-  --color-accent: #70647e;
-  --color-muted: #625c69;
-  --color-surface: #fbfafc;
+  --color-bg: #dceaf7;
+  --color-fg: #243649;
+  --color-accent: #2a6db5;
+  --color-muted: #49627c;
+  --color-surface: #f8fbfe;
 
   --font-sans: "Segoe UI", system-ui, ui-sans-serif, sans-serif;
   --font-minecraft: "Minecraft", monospace;
@@ -16,19 +16,19 @@
 
 :root {
   --xp-frame: transparent;
-  --xp-border: #d1ccd7;
-  --xp-panel: #fbfafc;
-  --xp-panel-soft: #eeebf1;
-  --xp-panel-border: rgb(118 104 135 / 25%);
-  --xp-text: #36313c;
-  --xp-muted: #625c69;
-  --xp-link: #70647e;
-  --xp-title-text: #49404f;
-  --xp-title-bg: #eeebf1;
-  --xp-line: rgb(118 104 135 / 22%);
+  --xp-border: #c0d1e3;
+  --xp-panel: #f8fbfe;
+  --xp-panel-soft: #e6eef6;
+  --xp-panel-border: rgb(73 118 166 / 25%);
+  --xp-text: #243649;
+  --xp-muted: #49627c;
+  --xp-link: #1f63ad;
+  --xp-title-text: #2f4760;
+  --xp-title-bg: #e6eef6;
+  --xp-line: rgb(73 118 166 / 22%);
 
   --retro-radius: 1.15rem;
   --retro-shadow:
-    0 8px 24px rgb(51 42 63 / 8%),
+    0 8px 24px rgb(29 52 76 / 8%),
     inset 0 1px 0 rgb(255 255 255 / 95%);
 }

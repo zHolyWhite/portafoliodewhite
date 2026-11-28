@@ -14,7 +14,7 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: #e7e5e9;
+    background: #e0e7ee;
   }
 
   .background-wallpaper {
@@ -25,7 +25,7 @@
       linear-gradient(
         135deg,
         rgb(255 255 255 / 12%),
-        rgb(233 225 242 / 18%)
+        rgb(215 233 252 / 18%)
       ),
       url("/assets/backgrounds/wallpaper.jpg") center / cover no-repeat;
   }
