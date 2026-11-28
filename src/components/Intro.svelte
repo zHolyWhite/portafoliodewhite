@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { fade } from "svelte/transition";
   import { playMusic } from "../lib/music.js";
   import { bootLog } from "../data/bootLog";
@@ -9,7 +9,7 @@
   const LETTER_DELAY_MS = 90;
   const LETTER_ANIMATION_MS = 500;
   const NAME_HOLD_MS = 1000;
-  const BOOT_LINE_MS = 55;
+  const BOOT_LINE_MS = 45;
 
   const LOADING_GIF = "/assets/gifs/loadingif.gif";
   const LOADING_TEXT = "El portafolio esta cargando!";
@@ -28,6 +28,18 @@
   let button;
   let reducedMotion = false;
   let shownLines = 0;
+  let terminal;
+
+  async function followTerminal() {
+    await tick();
+    if (terminal) terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  function lineDelay(line) {
+    if (line.delay) return line.delay;
+    if (Math.random() < 0.3) return 8;
+    return Math.round(BOOT_LINE_MS * (0.4 + Math.random() * 1.4));
+  }
 
   const timers = [];
 
@@ -56,20 +68,23 @@
     if (reducedMotion) {
       shownLines = bootLog.length;
       phase = "prompt";
+      void followTerminal();
       return;
     }
 
     let elapsed = 0;
 
     bootLog.forEach((line, index) => {
-      elapsed += line.delay ?? BOOT_LINE_MS;
+      elapsed += lineDelay(line);
       schedule(() => {
         shownLines = index + 1;
+        void followTerminal();
       }, elapsed);
     });
 
     schedule(() => {
       phase = "prompt";
+      void followTerminal();
     }, elapsed + 350);
   }
 
@@ -129,14 +144,20 @@
         <p class="loader-title">{LOADING_TEXT}</p>
       </div>
     {:else if phase === "boot" || phase === "prompt"}
-      <div class="terminal" data-ready={phase === "prompt" || undefined}>
+      <div
+        bind:this={terminal}
+        class="terminal"
+        data-ready={phase === "prompt" || undefined}
+      >
         {#each bootLog.slice(0, shownLines) as line}
           <p class="terminal-line">
             {#if line.status}[<span class="boot-status" data-status={line.status}>{statusLabels[line.status]}</span>] {/if}{line.text}
           </p>
         {/each}
 
-        {#if phase === "prompt"}
+        {#if phase === "boot"}
+          <span class="entry-caret boot-caret" aria-hidden="true">_</span>
+        {:else}
           <button
             bind:this={button}
             class="entry-button"
@@ -221,7 +242,7 @@
   .terminal {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-self: stretch;
     justify-self: stretch;
     overflow: hidden;
@@ -257,6 +278,12 @@
 
   .boot-status[data-status="fail"] {
     color: #ff5f5f;
+  }
+
+  .boot-caret {
+    align-self: flex-start;
+    color: #bdbdbd;
+    line-height: 1.45;
   }
 
   .entry-button {
