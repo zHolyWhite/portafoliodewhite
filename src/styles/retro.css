@@ -848,47 +848,89 @@ html[data-intro] .skill-spill {
   background: linear-gradient(180deg, #ffffff 0%, #dff0ff 45%, #b9dafb 55%, #d6ebff 100%);
 }
 
-.shelf-body {
+.shelf-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.shelf-logo {
+  flex-shrink: 0;
+  width: 3.75rem;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgb(17 31 45 / 20%));
+}
+
+.shelf-intro p {
+  margin: 0;
+  color: var(--xp-text);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.shelf-grid {
   display: grid;
-  gap: 0.6rem;
-  padding: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .shelf-spot {
   position: relative;
   overflow: hidden;
-  height: 6rem;
+  height: 7.5rem;
   background:
-    radial-gradient(ellipse 70% 18% at 50% 84%, rgb(29 52 76 / 22%), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #eef6fe 62%, #cfe3f8 63%, #e4f0fc 100%);
+    radial-gradient(ellipse 70% 14% at 50% 70%, rgb(29 52 76 / 22%), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #eef6fe 66%, #cfe3f8 67%, #e4f0fc 100%);
   border: 1px solid rgb(81 133 188 / 25%);
-  border-radius: 0.75rem;
+  border-radius: 0.85rem;
   box-shadow: inset 0 1px 0 #ffffff;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.shelf-spot:hover {
+  border-color: #86b2e1;
+  transform: translateY(-2px);
 }
 
 .shelf-gif {
   position: absolute;
   left: 50%;
   display: block;
-  translate: -50% 0;
   height: auto;
   max-width: none;
+  translate: -50% 0;
   pointer-events: none;
   user-select: none;
 }
 
-.shelf-ps {
-  top: 0;
+.shelf-wide {
+  top: -0.35rem;
   width: 15rem;
 }
 
 .shelf-psp {
-  top: -0.55rem;
+  top: -0.6rem;
   width: 6.5rem;
 }
 
+.shelf-name {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  left: 0;
+  color: #365a81;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-align: center;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
 @media (max-width: 700px) {
-  .shelf-body {
+  .shelf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

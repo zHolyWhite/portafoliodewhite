@@ -2,31 +2,54 @@
 import BoxControls from "./BoxControls.svelte";
 
 const consoles = [
-  { src: "/assets/gifs/ps1.gif", width: 500, height: 240, className: "shelf-ps" },
-  { src: "/assets/gifs/psp.gif", width: 250, height: 250, className: "shelf-psp" },
+  { name: "PS1", src: "/assets/gifs/ps1.gif", wide: true },
+  { name: "PS2", src: "/assets/gifs/ps2.gif", wide: true },
+  { name: "PS3", src: "/assets/gifs/ps3.gif", wide: true },
+  { name: "PSP", src: "/assets/gifs/psp.gif", wide: false },
 ];
 ---
 
-<section class="xp-box console-shelf" aria-labelledby="shelf-title" data-build>
-  <h2 id="shelf-title" class="xp-box-title">Consolas</h2>
+<section
+  id="consoles"
+  class="xp-box console-shelf"
+  aria-labelledby="consoles-title"
+  data-build
+>
+  <h2 id="consoles-title" class="xp-box-title">PS Consoles</h2>
   <BoxControls />
 
-  <div class="xp-box-body shelf-body">
-    {
-      consoles.map((item) => (
-        <div class="shelf-spot">
-          <img
-            class={`shelf-gif ${item.className}`}
-            src={item.src}
-            width={item.width}
-            height={item.height}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable="false"
-          />
-        </div>
-      ))
-    }
+  <div class="xp-box-body">
+    <div class="shelf-intro">
+      <img
+        class="shelf-logo"
+        src="/assets/logos/playstation.png"
+        width="256"
+        height="256"
+        alt="Logo de PlayStation"
+        loading="lazy"
+        decoding="async"
+      />
+      <p>Casi toda mi vida he sido fan de las consolas de PlayStation</p>
+    </div>
+
+    <ul class="shelf-grid">
+      {
+        consoles.map((item) => (
+          <li class="shelf-spot">
+            <img
+              class={`shelf-gif ${item.wide ? "shelf-wide" : "shelf-psp"}`}
+              src={item.src}
+              width={item.wide ? 500 : 250}
+              height={item.wide ? 240 : 250}
+              alt={item.name}
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+            <span class="shelf-name">{item.name}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
