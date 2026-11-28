@@ -14,6 +14,14 @@ export const heroPin: DecorationConfig = {
   offsetY: "-1rem",
 };
 
+export const workStar: DecorationConfig = {
+  src: "/assets/icons/icon6.webp",
+  width: "clamp(4rem, 7vw, 6rem)",
+  corner: "bottom-right",
+  offsetX: "-1.6rem",
+  offsetY: "-1.8rem",
+};
+
 export const leftDecoration = {
   src: "/assets/icons/icon3.webp",
   width: "clamp(12rem, 18vw, 20rem)",

@@ -10,7 +10,7 @@ import VisitsWidget from "../components/VisitsWidget.svelte";
 import GuestbookWidget from "../components/GuestbookWidget.svelte";
 import Decoration from "../components/Decoration.astro";
 import Projects from "../components/Projects.astro";
-import { heroPin } from "../data/decorations";
+import { heroPin, workStar } from "../data/decorations";
 import { work } from "../data/stack";
 import { skills, skillsQuote } from "../data/skills";
 import SpotifyWidget from "../components/SpotifyWidget.svelte";
@@ -121,6 +121,7 @@ const iconColor = (color: string) =>
 
       <Projects />
 
+      <div class="box-anchor">
       <section
         id="work"
         class="xp-box"
@@ -187,6 +188,9 @@ const iconColor = (color: string) =>
           }
         </div>
       </section>
+
+        <Decoration config={workStar} />
+      </div>
     </div>
 
     <div class="forum-side forum-right">

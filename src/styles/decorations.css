@@ -30,23 +30,6 @@
   transform: rotate(12deg);
 }
 
-.decoration-three {
-  top: 43%;
-  left: max(0.25rem, calc(50% - 38rem));
-  transform: rotate(10deg);
-}
-
-.decoration-five {
-  bottom: 15%;
-  left: max(0.25rem, calc(50% - 39rem));
-  transform: rotate(-12deg);
-}
-
-.decoration-six {
-  right: max(0.25rem, calc(50% - 38rem));
-  bottom: 2rem;
-  transform: rotate(18deg);
-}
 
 .forum-main {
   isolation: isolate;
@@ -97,13 +80,7 @@
     opacity: 0.8;
   }
 
-  .decoration-three,
-  .decoration-five {
-    left: -1.75rem;
-  }
-
-  .decoration-two,
-  .decoration-six {
+  .decoration-two {
     right: -1.75rem;
   }
 }
@@ -114,13 +91,7 @@
     opacity: 0.65;
   }
 
-  .decoration-three,
-  .decoration-five {
-    left: -1.5rem;
-  }
-
-  .decoration-two,
-  .decoration-six {
+  .decoration-two {
     right: -1.5rem;
   }
 }
@@ -148,5 +119,71 @@
   .left-page-decoration {
     left: -5rem;
     width: 10rem;
+  }
+}
+
+.box-anchor {
+  position: relative;
+  min-width: 0;
+}
+
+.box-anchor > .anchored-decoration {
+  z-index: 6;
+  rotate: 14deg;
+  filter: drop-shadow(0 4px 5px rgb(17 31 45 / 22%));
+}
+
+.box-anchor:has(> [data-window="closed"]) > .anchored-decoration,
+.box-anchor:has(> [data-window="closed"]) > .music-vinyl {
+  display: none;
+}
+
+.music-dock {
+  isolation: isolate;
+}
+
+.music-dock > .xp-box {
+  position: relative;
+  z-index: 1;
+}
+
+.music-vinyl {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  translate: -58% -50%;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 8px rgb(17 31 45 / 25%));
+  animation: vinyl-spin 3.5s linear infinite paused;
+}
+
+.music-vinyl[data-spinning] {
+  animation-play-state: running;
+}
+
+.music-dock:has(> [data-window="min"]) > .music-vinyl {
+  width: 4.5rem;
+}
+
+@keyframes vinyl-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 700px) {
+  .music-vinyl {
+    display: none;
+  }
+
+  .box-anchor > .anchored-decoration {
+    width: 3.5rem;
+    right: -0.6rem;
+    bottom: -1rem;
   }
 }

@@ -3,6 +3,17 @@
   import { isPlaying, toggleMusic, volume } from "../lib/music.js";
 </script>
 
+<div class="box-anchor music-dock">
+<img
+  class="music-vinyl"
+  data-spinning={$isPlaying || undefined}
+  src="/assets/icons/icon5.webp"
+  alt=""
+  aria-hidden="true"
+  draggable="false"
+  decoding="async"
+/>
+
 <section class="xp-box music-widget" aria-labelledby="music-title">
   <h2 id="music-title" class="xp-box-title">Now playing</h2>
   <BoxControls />
@@ -47,3 +58,4 @@
     </div>
   </div>
 </section>
+</div>
