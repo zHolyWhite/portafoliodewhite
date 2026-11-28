@@ -608,15 +608,6 @@ html[data-intro] .skill-spill {
   outline-color: #5589c1;
 }
 
-.random-figure figcaption {
-  color: var(--xp-text);
-}
-
-.random-figure img {
-  border-color: var(--xp-panel-border);
-  border-radius: 1rem;
-}
-
 @media (max-width: 1050px) {
   .forum {
     grid-template-columns: 11rem minmax(0, 1fr);
