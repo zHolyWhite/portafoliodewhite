@@ -1,7 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
-import ProfileCard from "../components/ProfileCard.astro";
+import ContentsNav from "../components/ContentsNav.astro";
+import ProfileAvatar from "../components/ProfileAvatar.svelte";
 import ProfileWidgets from "../components/ProfileWidgets.svelte";
 import MusicWidget from "../components/MusicWidget.svelte";
 import VisitsWidget from "../components/VisitsWidget.svelte";
@@ -34,43 +35,40 @@ const iconColor = (color: string) =>
 <Layout>
   <div class="forum">
     <div class="forum-side">
-      <ProfileCard />
+      <ContentsNav />
       <VisitsWidget client:load />
       <MusicWidget client:load />
     </div>
 
     <div class="forum-main">
-      <section class="hero-box" aria-labelledby="hero-title">
+      <section id="about" class="hero-box" aria-labelledby="hero-title">
         <Decoration config={heroPin} />
 
-        <h1 id="hero-title" class="hero-title" aria-label={title}>
-          {
-            words.map((word) => (
-              <span class="hero-word" aria-hidden="true">
-                {word.map(({ letter, index }) => (
-                  <span
-                    class="title-letter"
-                    style={`--letter-delay: ${index * 150}ms`}
-                  >
-                    {letter}
-                  </span>
-                ))}
-              </span>
-            ))
-          }
-        </h1>
-      </section>
+        <div class="hero-avatar">
+          <ProfileAvatar client:load />
+        </div>
 
-      <section
-        id="about"
-        class="xp-box"
-        aria-labelledby="about-title"
-        data-build
-      >
-        <h2 id="about-title" class="xp-box-title">About Me</h2>
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title" aria-label={title}>
+            {
+              words.map((word) => (
+                <span class="hero-word" aria-hidden="true">
+                  {word.map(({ letter, index }) => (
+                    <span
+                      class="title-letter"
+                      style={`--letter-delay: ${index * 150}ms`}
+                    >
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+              ))
+            }
+          </h1>
 
-        <div class="xp-box-body about-copy">
-          {about.map((paragraph) => <p>{paragraph}</p>)}
+          <div class="about-copy">
+            {about.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
         </div>
       </section>
 

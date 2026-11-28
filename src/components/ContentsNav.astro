@@ -1,0 +1,17 @@
+---
+import { sections } from "../data/sections";
+---
+
+<nav class="xp-box" aria-label="Contents" data-build>
+  <h2 class="xp-box-title">Contents</h2>
+
+  <ul class="xp-box-body contents-list">
+    {
+      sections.map((section) => (
+        <li>
+          <a href={section.href}>{section.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

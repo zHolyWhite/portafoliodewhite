@@ -154,7 +154,9 @@ body {
 
 .hero-box {
   display: grid;
-  align-content: center;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
   min-height: 8rem;
   padding: 1.25rem;
   background:
@@ -176,11 +178,21 @@ body {
 }
 
 .hero-title {
-  justify-content: center;
+  justify-content: flex-start;
   color: #51455b;
   font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  text-align: center;
+  text-align: left;
   text-shadow: 0 2px 0 #ffffff;
+}
+
+.hero-avatar {
+  min-width: 0;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
 }
 
 .hero-title::after {
@@ -274,26 +286,10 @@ body {
   filter: saturate(0.7);
 }
 
-.profile-name {
-  color: #5b4c66;
-  text-align: center;
-}
-
-.profile-info div {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.15rem;
-}
-
-.profile-info div,
 .contents-list li {
   border-bottom-color: rgb(135 116 153 / 22%);
 }
 
-.profile-info dt {
-  color: #786a83;
-}
-
-.profile-info dd,
 .contents-list a {
   color: #49404f;
 }
@@ -440,22 +436,27 @@ body {
     grid-column: auto;
   }
 
+  .forum-main {
+    order: -1;
+  }
+
   .forum-right .profile-widgets {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .profile-avatar {
-    width: min(100%, 11rem);
-    margin-inline: auto;
+  .hero-box {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
   }
 
-  .profile-info div {
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: 0.5rem;
+  .hero-avatar {
+    width: min(100%, 8rem);
   }
 
   .hero-title {
+    justify-content: center;
     font-size: clamp(1.4rem, 6vw, 2.2rem);
+    text-align: center;
   }
 }
 
