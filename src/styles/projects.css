@@ -85,3 +85,34 @@
   border: 1px solid var(--xp-panel-border);
   border-radius: 999px;
 }
+
+.project-card[data-has-image] {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e0eefc;
+  border: 1px solid var(--xp-panel-border);
+  border-radius: 0.75rem;
+}
+
+.project-info {
+  min-width: 0;
+}
+
+.project-card[data-has-image] .project-title {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 700px) {
+  .project-card[data-has-image] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
