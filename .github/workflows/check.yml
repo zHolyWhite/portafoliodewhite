@@ -1,0 +1,51 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Admin no debe estar en el repo
+        run: |
+          leaked=$(git ls-files | grep -iE '(^|/)(admin\.astro|AdminPanel\.svelte|supabaseAdmin\.js|admin\.css)$|^supabase/' || true)
+          if [ -n "$leaked" ]; then
+            echo "::error::Archivos del panel admin en el repo:"
+            echo "$leaked"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npx astro check
+
+      - run: npm run build
+
+      - name: Revisar que /admin no exista en el build
+        run: |
+          if find dist -ipath '*admin*' | grep -q .; then
+            echo "::error::El build tiene rutas de admin"
+            find dist -ipath '*admin*'
+            exit 1
+          fi
