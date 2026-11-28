@@ -2,16 +2,24 @@
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import { playMusic } from "../lib/music.js";
+  import { bootLog } from "../data/bootLog";
 
   const NAME = "zHolyWhite";
   const LOADING_MS = 3500;
   const LETTER_DELAY_MS = 90;
   const LETTER_ANIMATION_MS = 500;
   const NAME_HOLD_MS = 1000;
+  const BOOT_LINE_MS = 55;
 
   const LOADING_GIF = "/assets/gifs/loadingif.gif";
   const LOADING_TEXT = "El portafolio esta cargando!";
-  const ENTRY_TEXT = "Haz click aqui para entrar al portafolio c:";
+  const PROMPT_TEXT = "Presiona click para acceder a esta web";
+
+  const statusLabels = {
+    ok: "  OK  ",
+    warn: " WARN ",
+    fail: "FAILED",
+  };
 
   const letters = Array.from(NAME);
 
@@ -19,6 +27,7 @@
   let visible = true;
   let button;
   let reducedMotion = false;
+  let shownLines = 0;
 
   const timers = [];
 
@@ -40,6 +49,29 @@
   }
 
   let previousOverflow = "";
+
+  function boot() {
+    phase = "boot";
+
+    if (reducedMotion) {
+      shownLines = bootLog.length;
+      phase = "prompt";
+      return;
+    }
+
+    let elapsed = 0;
+
+    bootLog.forEach((line, index) => {
+      elapsed += line.delay ?? BOOT_LINE_MS;
+      schedule(() => {
+        shownLines = index + 1;
+      }, elapsed);
+    });
+
+    schedule(() => {
+      phase = "prompt";
+    }, elapsed + 350);
+  }
 
   function start() {
     if (phase !== "prompt") return;
@@ -67,9 +99,7 @@
     root.dataset.intro = "playing";
     root.style.overflow = "hidden";
 
-    schedule(() => {
-      phase = "prompt";
-    }, LOADING_MS);
+    schedule(boot, LOADING_MS);
 
     return () => {
       timers.forEach(window.clearTimeout);
@@ -77,6 +107,8 @@
     };
   });
 </script>
+
+<svelte:window on:click={start} />
 
 {#if visible}
   <div
@@ -96,17 +128,25 @@
         />
         <p class="loader-title">{LOADING_TEXT}</p>
       </div>
-    {:else if phase === "prompt"}
-      <button
-        bind:this={button}
-        class="entry-button"
-        type="button"
-        on:click={start}
-      >
-        <span class="entry-symbol" aria-hidden="true">&gt;</span>
-        <span>{ENTRY_TEXT}</span>
-        <span class="entry-caret" aria-hidden="true">_</span>
-      </button>
+    {:else if phase === "boot" || phase === "prompt"}
+      <div class="terminal" data-ready={phase === "prompt" || undefined}>
+        {#each bootLog.slice(0, shownLines) as line}
+          <p class="terminal-line">
+            {#if line.status}[<span class="boot-status" data-status={line.status}>{statusLabels[line.status]}</span>] {/if}{line.text}
+          </p>
+        {/each}
+
+        {#if phase === "prompt"}
+          <button
+            bind:this={button}
+            class="entry-button"
+            type="button"
+            on:click={start}
+          >
+            {PROMPT_TEXT}<span class="entry-caret" aria-hidden="true">_</span>
+          </button>
+        {/if}
+      </div>
     {:else}
       <h1 class="intro-name" aria-label={NAME}>
         {#each letters as letter, index}
@@ -129,6 +169,8 @@
     inset: 0;
     z-index: 100;
     display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     box-sizing: border-box;
     min-height: 100svh;
@@ -176,37 +218,63 @@
     text-align: center;
   }
 
+  .terminal {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-self: stretch;
+    justify-self: stretch;
+    overflow: hidden;
+    color: #bdbdbd;
+    font-family: Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .terminal[data-ready] {
+    cursor: pointer;
+  }
+
+  .terminal-line {
+    min-height: 1.45em;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .boot-status {
+    white-space: pre;
+  }
+
+  .boot-status[data-status="ok"] {
+    color: #5fd35f;
+  }
+
+  .boot-status[data-status="warn"] {
+    color: #e5c07b;
+  }
+
+  .boot-status[data-status="fail"] {
+    color: #ff5f5f;
+  }
+
   .entry-button {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    max-width: 100%;
-    padding: 0.5rem 0.25rem;
-    color: rgb(255 255 255 / 80%);
-    font-family: var(--font-pixel, "Minecraft", monospace);
-    font-size: clamp(1rem, 4vw, 1.3rem);
-    font-weight: 400;
-    line-height: 1.4;
+    align-self: flex-start;
+    margin-top: 1rem;
+    padding: 0;
+    color: #ffffff;
+    font: inherit;
     text-align: left;
     cursor: pointer;
     background: none;
     border: 0;
     border-radius: 0;
-    transition: color 150ms ease;
-  }
-
-  .entry-button:hover {
-    color: #ffffff;
   }
 
   .entry-button:focus-visible {
-    color: #ffffff;
     outline: 1px dashed rgb(255 255 255 / 60%);
-    outline-offset: 6px;
-  }
-
-  .entry-symbol {
-    flex-shrink: 0;
+    outline-offset: 4px;
   }
 
   .entry-caret {
@@ -254,10 +322,6 @@
     .entry-caret,
     .intro-letter {
       animation: none;
-    }
-
-    .entry-button {
-      transition: none;
     }
   }
 </style>
