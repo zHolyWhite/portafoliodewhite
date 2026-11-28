@@ -1,4 +1,5 @@
 ---
+import BoxControls from "./BoxControls.svelte";
 import { projects } from "../data/projects";
 ---
 
@@ -9,6 +10,7 @@ import { projects } from "../data/projects";
   data-build
 >
   <h2 id="projects-title" class="xp-box-title">Projects</h2>
+  <BoxControls />
 
   <div class="xp-box-body project-list">
     {

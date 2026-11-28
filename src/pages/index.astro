@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
+import BoxControls from "../components/BoxControls.svelte";
 import ContentsNav from "../components/ContentsNav.astro";
 import ProfileAvatar from "../components/ProfileAvatar.svelte";
 import ProfileWidgets from "../components/ProfileWidgets.svelte";
@@ -111,6 +112,7 @@ const iconColor = (color: string) =>
         data-build
       >
         <h2 id="about-title" class="xp-box-title">About Me</h2>
+        <BoxControls />
 
         <div class="xp-box-body about-copy">
           {about.map((paragraph) => <p>{paragraph}</p>)}
@@ -126,6 +128,7 @@ const iconColor = (color: string) =>
         data-build
       >
         <h2 id="work-title" class="xp-box-title">Work</h2>
+        <BoxControls />
 
         <div class="xp-box-body work-areas">
           {

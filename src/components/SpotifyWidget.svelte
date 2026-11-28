@@ -1,4 +1,5 @@
 <script>
+  import BoxControls from "./BoxControls.svelte";
   import { onMount } from "svelte";
   import { lanyard, useLanyard } from "../lib/lanyard.js";
 
@@ -55,6 +56,7 @@
     <span class="widget-label">Spotify</span>
     <span class="widget-caption">Now playing</span>
   </header>
+  <BoxControls />
 
   {#if loading}
     <p class="widget-message" role="status">Loading Spotify...</p>

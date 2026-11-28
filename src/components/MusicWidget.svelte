@@ -1,9 +1,11 @@
 <script>
+  import BoxControls from "./BoxControls.svelte";
   import { isPlaying, toggleMusic, volume } from "../lib/music.js";
 </script>
 
 <section class="xp-box music-widget" aria-labelledby="music-title">
   <h2 id="music-title" class="xp-box-title">Now playing</h2>
+  <BoxControls />
 
   <div class="xp-box-body">
     <div class="music-track">

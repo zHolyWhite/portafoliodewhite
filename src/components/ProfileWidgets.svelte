@@ -1,4 +1,5 @@
 <script>
+  import BoxControls from "./BoxControls.svelte";
   import { onMount } from "svelte";
   import {
     discordAvatar,
@@ -86,6 +87,7 @@
       <span class="widget-label">Discord</span>
       <span class="widget-caption">Presence</span>
     </header>
+    <BoxControls />
 
     {#if $lanyard.loading}
       <p class="widget-message" role="status">Loading Discord...</p>
@@ -168,6 +170,7 @@
       <span class="widget-label">GitHub</span>
       <span class="widget-caption">Profile</span>
     </header>
+    <BoxControls />
 
     {#if githubLoading}
       <p class="widget-message" role="status">Loading GitHub...</p>

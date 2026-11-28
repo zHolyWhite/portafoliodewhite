@@ -1,0 +1,90 @@
+<div class="window-tray" hidden>
+  <span class="window-tray-label">Cerradas</span>
+  <div class="window-tray-list"></div>
+</div>
+
+<script>
+  const BOX = ".xp-box, .profile-widget";
+  const tray = document.querySelector<HTMLElement>(".window-tray");
+  const list = tray?.querySelector<HTMLElement>(".window-tray-list");
+
+  function boxName(box: HTMLElement) {
+    const title = box.querySelector(".xp-box-title, .widget-label");
+    return title?.textContent?.trim() || "Ventana";
+  }
+
+  function syncTray() {
+    if (!tray || !list) return;
+    tray.hidden = list.childElementCount === 0;
+  }
+
+  function minimize(box: HTMLElement, button: HTMLElement) {
+    const isMin = box.dataset.window === "min";
+
+    if (isMin) delete box.dataset.window;
+    else box.dataset.window = "min";
+
+    button.setAttribute("aria-expanded", String(isMin));
+    button.setAttribute("aria-label", isMin ? "Minimizar" : "Restaurar");
+  }
+
+  function restore(box: HTMLElement) {
+    if (box.dataset.window !== "closed") return;
+
+    delete box.dataset.window;
+    box.hidden = false;
+
+    const minButton = box.querySelector<HTMLElement>('[data-win="min"]');
+    minButton?.setAttribute("aria-expanded", "true");
+    minButton?.setAttribute("aria-label", "Minimizar");
+
+    list?.querySelector(`[data-box="${box.dataset.winId}"]`)?.remove();
+    syncTray();
+  }
+
+  let nextId = 0;
+
+  function close(box: HTMLElement) {
+    if (!list) return;
+
+    box.dataset.winId ||= String(nextId++);
+    box.dataset.window = "closed";
+    box.hidden = true;
+
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "window-chip";
+    chip.dataset.box = box.dataset.winId;
+    chip.textContent = boxName(box);
+    chip.title = "Volver a abrir";
+    chip.addEventListener("click", () => restore(box));
+
+    list.append(chip);
+    syncTray();
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+
+    const button = target?.closest<HTMLElement>("[data-win]");
+    if (button) {
+      const box = button.closest<HTMLElement>(BOX);
+      if (!box) return;
+
+      if (button.dataset.win === "min") minimize(box, button);
+      else close(box);
+      return;
+    }
+
+    const link = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+    const hash = link?.getAttribute("href");
+    if (!hash || hash === "#") return;
+
+    const section = document.querySelector<HTMLElement>(hash);
+    if (section?.dataset.window === "closed") restore(section);
+    if (section?.dataset.window === "min") {
+      const minButton = section.querySelector<HTMLElement>('[data-win="min"]');
+      if (minButton) minimize(section, minButton);
+    }
+  });
+</script>

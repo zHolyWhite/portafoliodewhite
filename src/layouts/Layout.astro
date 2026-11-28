@@ -4,6 +4,7 @@ import Background from "../components/Background.svelte";
 import Decorations from "../components/Decorations.astro";
 import Intro from "../components/Intro.svelte";
 import Window from "../components/Window.astro";
+import WindowTray from "../components/WindowTray.astro";
 import { sections } from "../data/sections";
 
 interface Props {
@@ -58,6 +59,8 @@ const {
         </Window>
       </div>
     </div>
+
+    <WindowTray />
 
     <script>
       function initializeBuildAnimations() {

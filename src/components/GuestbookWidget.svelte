@@ -1,4 +1,5 @@
 <script>
+  import BoxControls from "./BoxControls.svelte";
   import { onMount } from "svelte";
   import { supabase } from "../lib/supabase.js";
 
@@ -110,6 +111,7 @@
 
 <section class="xp-box guestbook-widget" aria-labelledby="guestbook-title">
   <h2 id="guestbook-title" class="xp-box-title">Deja una nota</h2>
+  <BoxControls />
 
   <div class="xp-box-body">
     <div class="guestbook-notes">

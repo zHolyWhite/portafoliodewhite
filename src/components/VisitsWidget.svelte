@@ -1,4 +1,5 @@
 <script>
+  import BoxControls from "./BoxControls.svelte";
   import { onMount } from "svelte";
   import { supabase } from "../lib/supabase.js";
 
@@ -74,6 +75,7 @@
 
 <section class="xp-box visits-widget" aria-labelledby="visits-title">
   <h2 id="visits-title" class="xp-box-title">Visitas</h2>
+  <BoxControls />
 
   <div class="xp-box-body visits-body">
     {#if error}
