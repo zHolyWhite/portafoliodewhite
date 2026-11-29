@@ -231,6 +231,14 @@
 
 .note-attach {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-attach-hint {
+  color: var(--xp-muted);
+  font-size: 0.65rem;
 }
 
 .note-attach-button {

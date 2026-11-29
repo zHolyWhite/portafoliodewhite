@@ -61,8 +61,8 @@
       clearImage();
       formError =
         error?.message === "pesada"
-          ? "Esa imagen pesa demasiado. Prueba con una más ligera."
-          : "No pude leer esa imagen. Usa JPG, PNG o WebP.";
+          ? "Esa imagen pesa demasiado. Los GIF pueden pesar hasta 2 MB."
+          : "Solo se aceptan JPG, PNG o GIF.";
     } finally {
       preparing = false;
     }
@@ -227,13 +227,14 @@
               <input
                 bind:this={imageInput}
                 type="file"
-                accept="image/png,image/jpeg,image/webp,image/gif"
+                accept="image/png,image/jpeg,image/gif"
                 on:change={pickImage}
                 disabled={busy}
               />
               <span aria-hidden="true">🖼</span>
               {preparing ? "Preparando..." : "Adjuntar imagen"}
             </label>
+            <small class="note-attach-hint">puedes subir imagenes o gif</small>
           {/if}
         </div>
 

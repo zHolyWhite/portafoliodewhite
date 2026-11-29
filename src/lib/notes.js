@@ -7,8 +7,10 @@ const SUBMIT_URL = url ? `${url}/functions/v1/submit-note` : "";
 const NOTE_FIELDS = "id, name, message, image_url, created_at";
 
 const MAX_SOURCE_BYTES = 8 * 1024 * 1024;
+const MAX_GIF_BYTES = 2 * 1024 * 1024;
 const MAX_SIDE = 960;
 const MAX_UPLOAD_BYTES = 500 * 1024;
+const TYPES = new Set(["image/jpeg", "image/png", "image/gif"]);
 
 const dateFormat = new Intl.DateTimeFormat("es", {
   day: "numeric",
@@ -37,12 +39,18 @@ export async function fetchNotes({ limit = 24, before } = {}) {
   return data ?? [];
 }
 
-function canvasBlob(canvas, quality) {
-  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+function canvasBlob(canvas, type, quality) {
+  return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
 export async function shrinkImage(file) {
-  if (!file.type.startsWith("image/")) throw new Error("tipo");
+  if (!TYPES.has(file.type)) throw new Error("tipo");
+
+  if (file.type === "image/gif") {
+    if (file.size > MAX_GIF_BYTES) throw new Error("pesada");
+    return file;
+  }
+
   if (file.size > MAX_SOURCE_BYTES) throw new Error("pesada");
 
   const bitmap = await createImageBitmap(file);
@@ -53,15 +61,25 @@ export async function shrinkImage(file) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-
   const ctx = canvas.getContext("2d");
+
+  if (file.type === "image/png") {
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    const png = await canvasBlob(canvas, "image/png");
+    if (png && png.size <= MAX_UPLOAD_BYTES) {
+      bitmap.close?.();
+      return new File([png], "nota.png", { type: "image/png" });
+    }
+    ctx.clearRect(0, 0, width, height);
+  }
+
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, width, height);
   ctx.drawImage(bitmap, 0, 0, width, height);
   bitmap.close?.();
 
   for (const quality of [0.85, 0.72, 0.6, 0.45]) {
-    const blob = await canvasBlob(canvas, quality);
+    const blob = await canvasBlob(canvas, "image/jpeg", quality);
     if (blob && blob.size <= MAX_UPLOAD_BYTES) {
       return new File([blob], "nota.jpg", { type: "image/jpeg" });
     }
