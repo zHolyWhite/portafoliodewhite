@@ -196,6 +196,8 @@
 }
 
 .project-viewer {
+  inset: 0;
+  margin: auto;
   width: min(92vw, 70rem);
   max-width: none;
   max-height: 92vh;
@@ -260,6 +262,10 @@
   cursor: pointer;
 }
 
+.project-viewer-title + .project-viewer-close {
+  margin-left: auto;
+}
+
 .project-viewer-stage {
   display: grid;
   place-items: center;
@@ -318,4 +324,5 @@
   .project-viewer-close {
     margin-left: auto;
   }
+
 }

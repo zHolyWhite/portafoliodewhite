@@ -10,11 +10,15 @@ import TagTape from "../components/TagTape.astro";
 interface Props {
   title?: string;
   description?: string;
+  intro?: boolean;
+  windowTitle?: string;
 }
 
 const {
   title = "Wsp Yo, im White &&",
   description = "Khaled's portfolio. Software development, Minecraft projects and game development.",
+  intro = true,
+  windowTitle = "zHolyWhite - Portfolio",
 } = Astro.props;
 
 const embedText = "stupid cool dev!!!";
@@ -48,21 +52,25 @@ const ogImage = new URL("/og.png", Astro.site);
     <link rel="preload" as="image" href="/assets/gifs/loadingif.gif" />
     <title>{title}</title>
 
-    <script is:inline>
-      document.documentElement.dataset.intro = "playing";
-    </script>
+    {
+      intro && (
+        <script is:inline>
+          document.documentElement.dataset.intro = "playing";
+        </script>
+      )
+    }
   </head>
 
   <body>
     <Background client:load />
-    <Intro client:load />
+    {intro && <Intro client:load />}
 
     <div class="page-shell" id="top">
       <Decorations />
       <TagTape />
 
       <div class="desktop">
-        <Window title="zHolyWhite - Portfolio">
+        <Window title={windowTitle}>
           <div class="xp-content">
             <slot />
           </div>

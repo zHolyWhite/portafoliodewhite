@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NotesWall from "../components/NotesWall.svelte";
+---
+
+<Layout
+  title="Notas | Wsp Yo, im White &&"
+  windowTitle="zHolyWhite - Notas"
+  intro={false}
+>
+  <div class="notes-page">
+    <a class="notes-back" href="/">← Volver al portafolio</a>
+
+    <section class="xp-box notes-box" aria-labelledby="notes-title">
+      <h1 id="notes-title" class="xp-box-title">Notas</h1>
+
+      <div class="xp-box-body">
+        <p class="notes-page-sub">Lo que la gente me ha dejado por aquí :)</p>
+        <NotesWall client:load />
+      </div>
+    </section>
+  </div>
+</Layout>
