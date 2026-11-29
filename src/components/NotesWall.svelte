@@ -99,7 +99,7 @@
         tabindex="-1"
       >
         {#if note.id === highlight}
-          <span class="wall-note-badge">tu nota ✓</span>
+          <span class="wall-note-badge">Última nota</span>
         {/if}
 
         {#if note.image_url}
