@@ -20,7 +20,7 @@
 
   <div class="xp-box-body">
     <div class="music-track">
-      <span class="music-track-name">feel</span>
+      <span class="music-track-name">Anybode | QKRegin</span>
       <span class="music-track-status">
         {$isPlaying ? "Playing on repeat" : "Paused"}
       </span>
