@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 
 export default defineConfig({
+  site: "https://zhw.lol",
   integrations: [svelte(), icon()],
   vite: {
     plugins: [tailwindcss()],
