@@ -29,7 +29,7 @@ jobs:
 
       - name: Admin no debe estar en el repo
         run: |
-          leaked=$(git ls-files | grep -iE '(^|/)(admin\.astro|AdminPanel\.svelte|supabaseAdmin\.js|admin\.css)$|^supabase/' || true)
+          leaked=$(git ls-files | grep -iE '(^|/)(admin\.astro|AdminPanel\.svelte|supabaseAdmin\.js|admin\.css)$|^supabase/|^src/components/admin/' || true)
           if [ -n "$leaked" ]; then
             echo "::error::Archivos del panel admin en el repo:"
             echo "$leaked"

@@ -5,6 +5,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "rewrites": [{ "source": "/blog/:slug", "destination": "/blog/post" }],
   "redirects": [
     { "source": "/admin", "destination": "/", "permanent": false },
     { "source": "/admin/:path*", "destination": "/", "permanent": false }

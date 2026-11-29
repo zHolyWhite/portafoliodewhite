@@ -1,0 +1,11 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContentPage from "../../components/ContentPage.astro";
+import BlogPost from "../../components/BlogPost.svelte";
+---
+
+<Layout title="Blog | Wsp Yo, im White &&" windowTitle="zHolyWhite - Blog" intro={false}>
+  <ContentPage title="Blog" back={{ href: "/blog", label: "← Volver al blog" }}>
+    <BlogPost client:load />
+  </ContentPage>
+</Layout>

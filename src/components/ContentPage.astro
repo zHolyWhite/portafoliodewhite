@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  back?: { href: string; label: string };
+}
+
+const { title, subtitle, back = { href: "/", label: "← Volver al portafolio" } } = Astro.props;
+---
+
+<div class="content-page">
+  <a class="notes-back" href={back.href}>{back.label}</a>
+
+  <section class="xp-box content-box" aria-labelledby="content-title">
+    <h1 id="content-title" class="xp-box-title">{title}</h1>
+
+    <div class="xp-box-body">
+      {subtitle && <p class="notes-page-sub">{subtitle}</p>}
+      <slot />
+    </div>
+  </section>
+</div>

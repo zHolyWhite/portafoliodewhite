@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContentPage from "../components/ContentPage.astro";
+import ContactsList from "../components/ContactsList.svelte";
+---
+
+<Layout title="Contactos | Wsp Yo, im White &&" windowTitle="zHolyWhite - Contactos" intro={false}>
+  <ContentPage title="Contactos" subtitle="Por dónde me puedes hablar">
+    <ContactsList client:load />
+  </ContentPage>
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContentPage from "../components/ContentPage.astro";
+import LinksList from "../components/LinksList.svelte";
+---
+
+<Layout title="Links | Wsp Yo, im White &&" windowTitle="zHolyWhite - Links" intro={false}>
+  <ContentPage title="Links" subtitle="Todo lo mío en un solo lugar">
+    <LinksList client:load />
+  </ContentPage>
+</Layout>
