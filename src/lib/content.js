@@ -59,7 +59,7 @@ async function ordered(table, fields) {
   return data ?? [];
 }
 
-export const fetchLinks = () => ordered("links", "id, title, url, description, icon");
+export const fetchLinks = () => ordered("links", "id, title, url, description, icon, image_url");
 export const fetchContacts = () => ordered("contacts", "id, label, value, href, icon");
 
 let hooked = false;
