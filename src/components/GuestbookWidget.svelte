@@ -6,6 +6,7 @@
     formatDate,
     loadTurnstile,
     sendNote,
+    IMAGE_ACCEPT,
     shrinkImage,
     turnstileKey,
   } from "../lib/notes.js";
@@ -61,8 +62,8 @@
       clearImage();
       formError =
         error?.message === "pesada"
-          ? "Esa imagen pesa demasiado. Los GIF pueden pesar hasta 2 MB."
-          : "Solo se aceptan JPG, PNG o GIF.";
+          ? "Esa imagen pesa demasiado. Prueba con una más ligera."
+          : "No pude leer esa imagen, prueba con otro formato.";
     } finally {
       preparing = false;
     }
@@ -227,7 +228,7 @@
               <input
                 bind:this={imageInput}
                 type="file"
-                accept="image/png,image/jpeg,image/gif"
+                accept={IMAGE_ACCEPT}
                 on:change={pickImage}
                 disabled={busy}
               />
